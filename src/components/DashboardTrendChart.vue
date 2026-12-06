@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import VChart from 'vue-echarts'
 import { useAppStore } from '@/stores/app'
+import { CHART_ALPHA, CHART_MOTION, CHART_SHAPE, withAlpha } from '@/utils/chartTokens'
 import { formatBytesPerSecondWithConfig, formatBytesWithConfig } from '@/utils/helper'
 import '@/utils/echarts'
 
@@ -68,12 +69,12 @@ const chartTheme = computed(() => {
     muted: tokens.colors['on-surface-variant']!,
     border: tokens.colors['outline-variant']!,
     tooltip: tokens.colors['surface-container-high']!,
-    split: appStore.isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
+    split: withAlpha(tokens.colors['on-surface-variant']!, CHART_ALPHA.splitLine),
   }
 })
 
 const chartOption = computed(() => ({
-  animationDuration: 260,
+  animationDuration: CHART_MOTION.enter,
   color: [chartTheme.value.down, chartTheme.value.up],
   textStyle: {
     fontFamily: appStore.fontFamily,
@@ -94,6 +95,7 @@ const chartOption = computed(() => ({
     confine: true,
     backgroundColor: chartTheme.value.tooltip,
     borderColor: chartTheme.value.border,
+    borderRadius: CHART_SHAPE.surface,
     padding: 12,
     textStyle: { color: chartTheme.value.text, fontFamily: appStore.fontFamily, fontSize: 13 },
     axisPointer: {

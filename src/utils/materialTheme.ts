@@ -1,5 +1,6 @@
 import {
   argbFromHex,
+  Hct,
   hexFromArgb,
   sourceColorFromImage,
   themeFromSourceColor,
@@ -109,6 +110,21 @@ export interface MaterialThemeTokens {
 export interface MaterialTypographyOptions {
   fontFamily: string
   numberFontFamily: string
+}
+
+// 图表强调色不再写死十六进制。这些色相不随 Monet 种子变化（绿永远是绿），
+// 但明度必须跟随明暗模式：M3 的约定是浅色取 tone 40、深色取 tone 80。
+// 写死成 '#006D3B' / '#8DD7A5' 这类成对字面量的做法，一旦调整主题就无法
+// 保证与其余色板的彩度一致。
+const ACCENT_HCT = {
+  quinary: { hue: 240, chroma: 36 },
+  success: { hue: 142, chroma: 40 },
+  warning: { hue: 72, chroma: 60 },
+  accent: { hue: 340, chroma: 40 },
+} as const
+
+function accentColor(spec: { hue: number, chroma: number }, isDark: boolean): string {
+  return hexFromArgb(Hct.from(spec.hue, spec.chroma, isDark ? 80 : 40).toInt())
 }
 
 const HEX_COLOR_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i
@@ -358,9 +374,9 @@ export function buildMaterialThemeTokens(
     secondary: colors.secondary!,
     tertiary: colors.tertiary!,
     quaternary: colors['inverse-primary']!,
-    quinary: isDark ? '#8FCBFF' : '#006CBA',
-    success: isDark ? '#8DD7A5' : '#006D3B',
-    warning: isDark ? '#FFB95C' : '#8B5000',
+    quinary: accentColor(ACCENT_HCT.quinary, isDark),
+    success: accentColor(ACCENT_HCT.success, isDark),
+    warning: accentColor(ACCENT_HCT.warning, isDark),
     error: colors.error!,
   }
 
@@ -538,7 +554,7 @@ export function buildMaterialThemeTokens(
       chartColors.quaternary,
       chartColors.success,
       chartColors.warning,
-      '#C36C9A',
+      accentColor(ACCENT_HCT.accent, isDark),
     ],
   }
 }

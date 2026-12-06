@@ -7,6 +7,7 @@ import VChart from 'vue-echarts'
 import { useAppStore } from '@/stores/app'
 import { useNodesStore } from '@/stores/nodes'
 import { getSharedApi } from '@/utils/api'
+import { CHART_ALPHA, CHART_SHAPE, withAlpha } from '@/utils/chartTokens'
 import { formatBytes, formatBytesSplit } from '@/utils/helper'
 import { fillMissingTimePoints } from '@/utils/recordHelper'
 import { getSharedRpc } from '@/utils/rpc'
@@ -28,9 +29,6 @@ const dataUpdateInterval = computed(() => {
   return appStore.dataUpdateInterval * 1000
 })
 
-// 使用 store 中的 isDark computed
-const isDark = computed(() => appStore.isDark)
-
 // 优化后的图表配色方案（基于 Material Design 色彩）
 const chartColors = {
   get primary() { return appStore.materialThemeTokens.chartColors.primary },
@@ -48,9 +46,9 @@ const chartThemeColors = computed(() => {
     textSecondary: colors['on-surface-variant']!,
     textTertiary: colors.outline!,
     borderColor: colors['outline-variant']!,
-    splitLineColor: isDark.value ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
+    splitLineColor: withAlpha(colors['on-surface-variant']!, CHART_ALPHA.splitLine),
     tooltipBg: colors['surface-container-high']!,
-    crosshairColor: isDark.value ? 'rgba(255, 255, 255, 0.18)' : 'rgba(0, 0, 0, 0.16)',
+    crosshairColor: withAlpha(colors['on-surface-variant']!, CHART_ALPHA.crosshair),
   }
 })
 
@@ -61,7 +59,7 @@ const baseTooltipConfig = computed(() => ({
   backgroundColor: chartThemeColors.value.tooltipBg,
   borderColor: 'transparent',
   borderWidth: 0,
-  borderRadius: 8,
+  borderRadius: CHART_SHAPE.surface,
   padding: [10, 14],
   textStyle: {
     color: chartThemeColors.value.text,
@@ -427,8 +425,8 @@ const cpuChartOption = computed(() => ({
           x2: 0,
           y2: 1,
           colorStops: [
-            { offset: 0, color: 'rgba(255, 107, 107, 0.25)' },
-            { offset: 1, color: 'rgba(255, 107, 107, 0.02)' },
+            { offset: 0, color: withAlpha(chartColors.primary, CHART_ALPHA.areaTop) },
+            { offset: 1, color: withAlpha(chartColors.primary, CHART_ALPHA.areaBottom) },
           ],
         },
       },
@@ -513,8 +511,8 @@ const memoryChartOption = computed(() => ({
           x2: 0,
           y2: 1,
           colorStops: [
-            { offset: 0, color: 'rgba(255, 107, 107, 0.25)' },
-            { offset: 1, color: 'rgba(255, 107, 107, 0.02)' },
+            { offset: 0, color: withAlpha(chartColors.primary, CHART_ALPHA.areaTop) },
+            { offset: 1, color: withAlpha(chartColors.primary, CHART_ALPHA.areaBottom) },
           ],
         },
       },
@@ -588,8 +586,8 @@ const diskChartOption = computed(() => ({
           x2: 0,
           y2: 1,
           colorStops: [
-            { offset: 0, color: 'rgba(78, 205, 196, 0.25)' },
-            { offset: 1, color: 'rgba(78, 205, 196, 0.02)' },
+            { offset: 0, color: withAlpha(chartColors.tertiary, CHART_ALPHA.areaTop) },
+            { offset: 1, color: withAlpha(chartColors.tertiary, CHART_ALPHA.areaBottom) },
           ],
         },
       },
@@ -794,8 +792,8 @@ const processChartOption = computed(() => ({
           x2: 0,
           y2: 1,
           colorStops: [
-            { offset: 0, color: 'rgba(167, 139, 250, 0.25)' },
-            { offset: 1, color: 'rgba(167, 139, 250, 0.02)' },
+            { offset: 0, color: withAlpha(chartColors.quaternary, CHART_ALPHA.areaTop) },
+            { offset: 1, color: withAlpha(chartColors.quaternary, CHART_ALPHA.areaBottom) },
           ],
         },
       },

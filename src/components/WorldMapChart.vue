@@ -10,6 +10,7 @@ import VChart from 'vue-echarts'
 import worldAtlas from 'world-atlas/countries-110m.json'
 import WorldMapNodeMenu from '@/components/WorldMapNodeMenu.vue'
 import { useAppStore } from '@/stores/app'
+import { CHART_MOTION, CHART_SHAPE } from '@/utils/chartTokens'
 import '@/utils/echarts-map'
 
 const props = defineProps<{
@@ -144,15 +145,15 @@ function getPointLabel(params: unknown): string {
 
 const chartOption = computed(() => ({
   backgroundColor: 'transparent',
-  animationDuration: 420,
-  animationDurationUpdate: 260,
+  animationDuration: CHART_MOTION.updateDuration,
+  animationDurationUpdate: CHART_MOTION.updateDuration,
   tooltip: {
     trigger: 'item' as const,
     confine: true,
     backgroundColor: chartColors.value.tooltip,
     borderColor: 'transparent',
     borderWidth: 0,
-    borderRadius: 12,
+    borderRadius: CHART_SHAPE.surface,
     padding: [9, 12],
     textStyle: {
       color: chartColors.value.text,

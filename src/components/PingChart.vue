@@ -3,6 +3,7 @@ import dayjs from 'dayjs'
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import VChart from 'vue-echarts'
 import { useAppStore } from '@/stores/app'
+import { CHART_ALPHA, CHART_SHAPE, withAlpha } from '@/utils/chartTokens'
 import { cutPeakValues, interpolateNullsLinear } from '@/utils/recordHelper'
 import { getSharedRpc } from '@/utils/rpc'
 import '@material/web/progress/circular-progress.js'
@@ -13,7 +14,6 @@ const props = defineProps<{
 }>()
 
 const appStore = useAppStore()
-const isDark = computed(() => appStore.isDark)
 // 使用共享的 RPC 实例，避免重复创建连接
 const rpc = getSharedRpc()
 
@@ -35,9 +35,9 @@ const chartThemeColors = computed(() => {
     textSecondary: colors['on-surface-variant']!,
     textTertiary: colors.outline!,
     borderColor: colors['outline-variant']!,
-    splitLineColor: isDark.value ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
+    splitLineColor: withAlpha(colors['on-surface-variant']!, CHART_ALPHA.splitLine),
     tooltipBg: colors['surface-container-high']!,
-    crosshairColor: isDark.value ? 'rgba(255, 255, 255, 0.18)' : 'rgba(0, 0, 0, 0.16)',
+    crosshairColor: withAlpha(colors['on-surface-variant']!, CHART_ALPHA.crosshair),
   }
 })
 
@@ -499,7 +499,7 @@ const baseTooltipConfig = computed(() => ({
   backgroundColor: chartThemeColors.value.tooltipBg,
   borderColor: 'transparent',
   borderWidth: 0,
-  borderRadius: 8,
+  borderRadius: CHART_SHAPE.surface,
   padding: [10, 14],
   textStyle: {
     color: chartThemeColors.value.text,
