@@ -161,6 +161,15 @@ const averageLoss = computed<number | null>(() => {
 
 const networkTaskCount = computed(() => new Set(networkStats.value.map(stat => stat.task_id)).size)
 const networkStatsLoading = computed(() => dashboardStore.loading && !dashboardStore.hasData)
+
+// 首次加载时在线数、区域数、波动数都还是 0。直接渲染等于先告诉用户
+// 「一个节点都没有」，紧接着又变成真实值。加载期统一显示破折号，
+// 与下方骨架行同步。
+const metricsLoading = computed(() => nodeDataLoading.value || networkStatsLoading.value)
+
+function displayWhileLoading(value: number | string): number | string {
+  return metricsLoading.value ? '—' : value
+}
 const pingTaskNames = computed(() => new Map(
   dashboardStore.pingTasks.map(task => [String(task.id), task.name]),
 ))
@@ -422,14 +431,14 @@ function openNode(uuid: string): void {
           </p>
         </div>
         <div class="dashboard-dialog__hero-highlight">
-          <strong class="dashboard-dialog__value md-number">{{ onlineRegionCount }}</strong>
+          <strong class="dashboard-dialog__value md-number">{{ displayWhileLoading(onlineRegionCount) }}</strong>
           <span>个在线区域</span>
         </div>
       </div>
 
       <div class="dashboard-dialog__section-heading">
         <strong>在线区域</strong>
-        <span>{{ onlineNodeCount }} 个在线节点</span>
+        <span>{{ displayWhileLoading(onlineNodeCount) }} 个在线节点</span>
       </div>
       <div v-if="onlineRegionSummaries.length > 0" class="dashboard-dialog__list">
         <div v-for="region in onlineRegionSummaries" :key="region.key" class="dashboard-dialog__list-row">
@@ -447,9 +456,13 @@ function openNode(uuid: string): void {
           <span class="dashboard-dialog__list-meta">{{ unlabeledOnlineNodeCount }} 个节点</span>
         </div>
       </div>
-      <p v-else-if="nodeDataLoading" class="dashboard-dialog__empty" role="status">
-        正在读取节点区域…
-      </p>
+      <div v-else-if="nodeDataLoading" class="dashboard-dialog__list" role="status">
+        <span class="sr-only">正在读取节点区域…</span>
+        <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+        </div>
+      </div>
       <p v-else class="dashboard-dialog__empty">
         暂无在线区域数据
       </p>
@@ -480,7 +493,7 @@ function openNode(uuid: string): void {
         <div>
           <dt>在线节点</dt>
           <dd class="dashboard-tone--positive md-number">
-            {{ onlineNodeCount }}
+            {{ displayWhileLoading(onlineNodeCount) }}
           </dd>
         </div>
         <div>
@@ -519,9 +532,13 @@ function openNode(uuid: string): void {
           还有 {{ offlineNodes.length - 8 }} 个离线节点
         </p>
       </div>
-      <p v-else-if="nodeDataLoading" class="dashboard-dialog__empty" role="status">
-        正在读取节点状态…
-      </p>
+      <div v-else-if="nodeDataLoading" class="dashboard-dialog__list" role="status">
+        <span class="sr-only">正在读取节点状态…</span>
+        <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+        </div>
+      </div>
       <p v-else class="dashboard-dialog__empty">
         当前没有离线节点
       </p>
@@ -531,7 +548,7 @@ function openNode(uuid: string): void {
       <div class="dashboard-dialog__metric-grid">
         <div class="dashboard-dialog__metric-card" :class="{ 'dashboard-dialog__metric-card--warning': networkVolatileNodeCount > 0 }">
           <span>需关注节点</span>
-          <strong class="dashboard-dialog__value md-number">{{ networkVolatileNodeCount }}</strong>
+          <strong class="dashboard-dialog__value md-number">{{ displayWhileLoading(networkVolatileNodeCount) }}</strong>
         </div>
         <div class="dashboard-dialog__metric-card">
           <span>最高波动值</span>
@@ -611,9 +628,13 @@ function openNode(uuid: string): void {
           </p>
         </div>
       </div>
-      <p v-else-if="networkStatsLoading" class="dashboard-dialog__empty" role="status">
-        正在读取网络探测…
-      </p>
+      <div v-else-if="networkStatsLoading" class="dashboard-dialog__list" role="status">
+        <span class="sr-only">正在读取网络探测…</span>
+        <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+        </div>
+      </div>
       <p v-else-if="networkStats.length === 0" class="dashboard-dialog__empty">
         暂无网络探测数据
       </p>
@@ -675,9 +696,13 @@ function openNode(uuid: string): void {
           </button>
         </div>
       </div>
-      <p v-else-if="nodeDataLoading" class="dashboard-dialog__empty" role="status">
-        正在读取网络速率…
-      </p>
+      <div v-else-if="nodeDataLoading" class="dashboard-dialog__list" role="status">
+        <span class="sr-only">正在读取网络速率…</span>
+        <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+        </div>
+      </div>
       <p v-else class="dashboard-dialog__empty">
         当前没有产生网络速率的在线节点
       </p>
@@ -736,9 +761,13 @@ function openNode(uuid: string): void {
           </button>
         </div>
       </div>
-      <p v-else-if="nodeDataLoading" class="dashboard-dialog__empty" role="status">
-        正在读取流量数据…
-      </p>
+      <div v-else-if="nodeDataLoading" class="dashboard-dialog__list" role="status">
+        <span class="sr-only">正在读取流量数据…</span>
+        <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+        </div>
+      </div>
       <p v-else class="dashboard-dialog__empty">
         暂无累计流量数据
       </p>
@@ -748,11 +777,11 @@ function openNode(uuid: string): void {
       <div class="dashboard-dialog__metric-grid">
         <div class="dashboard-dialog__metric-card" :class="{ 'dashboard-dialog__metric-card--warning': expiringWithin7Days.length > 0 }">
           <span>7 天内到期</span>
-          <strong class="dashboard-dialog__value md-number">{{ expiringWithin7Days.length }}</strong>
+          <strong class="dashboard-dialog__value md-number">{{ displayWhileLoading(expiringWithin7Days.length) }}</strong>
         </div>
         <div class="dashboard-dialog__metric-card">
           <span>30 天内到期</span>
-          <strong class="dashboard-dialog__value md-number">{{ expiringWithin30Days.length }}</strong>
+          <strong class="dashboard-dialog__value md-number">{{ displayWhileLoading(expiringWithin30Days.length) }}</strong>
         </div>
       </div>
       <p class="dashboard-dialog__status" :class="`dashboard-tone--${renewalStatus.tone}`" role="status">
@@ -780,9 +809,13 @@ function openNode(uuid: string): void {
           </span>
         </button>
       </div>
-      <p v-else-if="nodeDataLoading" class="dashboard-dialog__empty" role="status">
-        正在读取到期信息…
-      </p>
+      <div v-else-if="nodeDataLoading" class="dashboard-dialog__list" role="status">
+        <span class="sr-only">正在读取到期信息…</span>
+        <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+        </div>
+      </div>
       <p v-else class="dashboard-dialog__empty">
         暂无可用的到期信息
       </p>
@@ -1124,6 +1157,65 @@ function openNode(uuid: string): void {
   font-size: var(--md-sys-typescale-title-medium-size);
   font-weight: var(--md-sys-typescale-title-medium-weight);
   line-height: var(--md-sys-typescale-title-medium-line-height);
+}
+
+// 骨架行：几何必须与真实行一致，否则加载完成时还是会有位移。
+// 真实行是 min-height 56px + padding 12px 4px + 1px 底边（见 __list-row）。
+.dashboard-dialog__skeleton-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-space-250);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  padding: 12px 4px;
+}
+
+.dashboard-dialog__skeleton-row:last-child {
+  border-bottom: 0;
+}
+
+.dashboard-dialog__skeleton-bar {
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--md-sys-shape-corner-sm);
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-surface-container-highest) 88%,
+    var(--md-sys-color-outline-variant)
+  );
+}
+
+.dashboard-dialog__skeleton-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--md-sys-color-surface) 55%, transparent) 50%,
+    transparent 100%
+  );
+  animation: md-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.dashboard-dialog__skeleton-bar--name {
+  width: 38%;
+}
+
+.dashboard-dialog__skeleton-bar--meta {
+  width: 22%;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-dialog__skeleton-bar::after {
+    animation: none;
+  }
 }
 
 .dashboard-dialog__subsection {
