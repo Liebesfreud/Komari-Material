@@ -242,7 +242,7 @@ function handleButtonClick(action: string) {
   &:hover {
     background: color-mix(
       in srgb,
-      var(--md-sys-color-on-secondary-container) var(--md-app-state-hover),
+      var(--md-sys-color-on-secondary-container) calc(var(--md-app-state-hover) * 100%),
       var(--md-sys-color-secondary-container)
     );
     box-shadow: var(--md-app-elevation-1);
@@ -251,7 +251,7 @@ function handleButtonClick(action: string) {
   &:active {
     background: color-mix(
       in srgb,
-      var(--md-sys-color-on-secondary-container) var(--md-app-state-pressed),
+      var(--md-sys-color-on-secondary-container) calc(var(--md-app-state-pressed) * 100%),
       var(--md-sys-color-secondary-container)
     );
     box-shadow: none;

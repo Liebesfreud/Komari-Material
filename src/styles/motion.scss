@@ -1,0 +1,177 @@
+// Material Design 3 Expressive 动效 token 层。
+//
+// 为什么放在样式表而不是 materialTheme.ts 的内联样式里：内联声明无法被
+// @media (prefers-reduced-motion) 的普通规则覆盖，而这里必须能被覆盖。
+//
+// 上游 @material/web@2.5.0 的 labs/gb/styles/m3.css 提供同一套 --md-sys-motion-*，
+// 但整包引入会连带一整套与主题内联色板重复、且依赖 @layer 的 color token。
+// 因此这里按 m3.css 的实测数值就地声明，数值与上游一致。
+
+:root {
+  // ---- M3 sys motion：缓动曲线 ----
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-sys-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  // ---- M3 sys motion：时长 ----
+  --md-sys-motion-duration-short1: 50ms;
+  --md-sys-motion-duration-short2: 100ms;
+  --md-sys-motion-duration-short3: 150ms;
+  --md-sys-motion-duration-short4: 200ms;
+  --md-sys-motion-duration-medium1: 250ms;
+  --md-sys-motion-duration-medium2: 300ms;
+  --md-sys-motion-duration-medium3: 350ms;
+  --md-sys-motion-duration-medium4: 400ms;
+  --md-sys-motion-duration-long1: 450ms;
+  --md-sys-motion-duration-long2: 500ms;
+  --md-sys-motion-duration-long3: 550ms;
+  --md-sys-motion-duration-long4: 600ms;
+  --md-sys-motion-duration-extra-long1: 700ms;
+  --md-sys-motion-duration-extra-long2: 800ms;
+  --md-sys-motion-duration-extra-long3: 900ms;
+  --md-sys-motion-duration-extra-long4: 1000ms;
+
+  // ---- 应用层别名 ----
+  // 全站 60+ 处引用这几个名字，保留名字只换值，调用点不需要改。
+  // duration 与 sys 取值完全相等；easing-standard 也相等。
+  --md-app-motion-duration-short: var(--md-sys-motion-duration-short3);
+  --md-app-motion-duration-medium: var(--md-sys-motion-duration-medium1);
+  --md-app-motion-easing-standard: var(--md-sys-motion-easing-standard);
+  // 注意：上游 easing-emphasized 与 easing-standard 取值完全相同（都是
+  // cubic-bezier(0.2, 0, 0, 1)），直接映射等于没有强调。这里改指
+  // emphasized-decelerate，让原本「空转」的 4 处用法真正有加速收尾感。
+  --md-app-motion-easing-emphasized: var(--md-sys-motion-easing-emphasized-decelerate);
+
+  // ---- 弹簧曲线 ----
+  // 上游不发布任何 spring token：labs/gb/styles/motion/ 只有 easing 一个文件，
+  // m3.css 里 spring 出现 0 次。以下曲线按公开设计原则自行数值推导：
+  // spatial 用欠阻尼（有回弹），effects 用临界阻尼（单调收敛，零过冲）。
+  // 曲线为「时长 + 缓动」复合 token，采样点与时长绑定，不要单独拆开用。
+  //
+  // 用途限制（重要）：
+  // - spatial-* 只用于形状、位移这类装饰性动效；
+  // - effects 用于颜色、透明度、状态层，以及**任何编码数据的几何**（进度条宽度等），
+  //   后一类禁止使用会过冲的 spatial 曲线，否则会短暂显示超过真实值的量。
+
+  // ① ζ=0.62 ωₙ=15.77rad/s 400ms 峰值过冲 7.6%
+  --md-app-spring-spatial-fast: 400ms cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  // ② ζ=0.70 ωₙ=10.16rad/s 550ms 峰值过冲 2.4%
+  --md-app-spring-spatial-default: 550ms cubic-bezier(0.2, 0, 0, 1);
+  // ③ ζ=0.50 ωₙ=9.0rad/s 600ms 峰值过冲 13.5%
+  --md-app-spring-spatial-expressive: 600ms var(--md-sys-motion-easing-emphasized-decelerate);
+  // ④ ζ=1.0 临界阻尼 300ms，形状与时长无关，可配任意 sys duration
+  --md-app-spring-effects: 300ms var(--md-sys-motion-easing-emphasized-decelerate);
+}
+
+// linear() 起点：Chrome/Edge 113、Safari 17.2、Firefox 112。
+// 不支持时整条 transition 简写会失效并回落到 all 0s ease，元素瞬间跳变，
+// 所以必须有回退值。回退用的过冲贝塞尔与上游 md-gb-button 内部一致。
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --md-app-spring-spatial-fast: 400ms
+      linear(
+        0,
+        0.043,
+        0.15,
+        0.291,
+        0.445,
+        0.593,
+        0.727,
+        0.839,
+        0.927,
+        0.992,
+        1.037,
+        1.063,
+        1.075,
+        1.076,
+        1.07,
+        1.059,
+        1.047,
+        1.033,
+        1.021,
+        1.009,
+        1
+      );
+    --md-app-spring-spatial-default: 550ms
+      linear(
+        0,
+        0.033,
+        0.117,
+        0.229,
+        0.354,
+        0.479,
+        0.596,
+        0.701,
+        0.789,
+        0.861,
+        0.918,
+        0.96,
+        0.99,
+        1.009,
+        1.02,
+        1.024,
+        1.024,
+        1.02,
+        1.014,
+        1.007,
+        1
+      );
+    --md-app-spring-spatial-expressive: 600ms
+      linear(
+        0,
+        0.031,
+        0.116,
+        0.236,
+        0.375,
+        0.52,
+        0.66,
+        0.787,
+        0.897,
+        0.985,
+        1.052,
+        1.098,
+        1.125,
+        1.135,
+        1.132,
+        1.12,
+        1.1,
+        1.076,
+        1.05,
+        1.024,
+        1
+      );
+    --md-app-spring-effects: 300ms
+      linear(0, 0.087, 0.257, 0.432, 0.584, 0.705, 0.797, 0.864, 0.913, 0.947, 0.971, 0.988, 1);
+  }
+}
+
+// 单点收口，代替原先散在各组件里的逐选择器 transition: none。
+// 分级降级而不是全局一刀切：全局 * { transition-duration: 1ms !important }
+// 对 shadow DOM 无效，而且会把「什么变了」这类有用的状态反馈一并杀掉。
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    // 空间位移类塌陷为瞬时
+    --md-app-spring-spatial-fast: 1ms var(--md-sys-motion-easing-standard);
+    --md-app-spring-spatial-default: 1ms var(--md-sys-motion-easing-standard);
+    --md-app-spring-spatial-expressive: 1ms var(--md-sys-motion-easing-standard);
+    // 颜色/透明度保留但压缩，维持「哪里变了」的可理解性
+    --md-app-motion-duration-short: 100ms;
+    --md-app-motion-duration-medium: 100ms;
+  }
+
+  // 无限循环动效静态化
+  .home-skeleton__pulse::after,
+  .instance-detail__skeleton-line::after,
+  .instance-detail__skeleton-block::after,
+  .instance-detail__skeleton-chart::after {
+    animation: none;
+  }
+
+  // 位移入场去掉位移
+  .appearance-tab-panel {
+    animation: none;
+  }
+}

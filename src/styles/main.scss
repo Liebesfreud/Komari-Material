@@ -1,3 +1,5 @@
+@use './motion';
+
 * {
   box-sizing: border-box;
   scrollbar-width: thin;
@@ -625,10 +627,6 @@ img {
 
 .md-text-field {
   width: 100%;
-}
-
-.md-text-field::part(field) {
-  border-radius: 4px;
 }
 
 @media (max-width: 640px) {

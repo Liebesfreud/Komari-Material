@@ -220,7 +220,7 @@ const chartOption = computed(() => ({
       show: true,
       formatter: (params: unknown) => getPointLabel(params),
       color: chartColors.value.tooltip,
-      fontFamily: 'var(--md-app-number-font-family)',
+      fontFamily: appStore.numberFontFamily,
       fontSize: 9,
       fontWeight: 700,
     },

@@ -375,10 +375,10 @@ export function buildMaterialThemeTokens(
     '--md-app-card-padding': density === 'compact' ? '14px' : '18px',
     '--md-app-grid-gap': density === 'compact' ? '12px' : '16px',
     '--md-app-row-height': density === 'compact' ? '56px' : '68px',
-    '--md-app-card-radius': '12px',
-    '--md-app-card-radius-small': '8px',
-    '--md-app-card-radius-large': '16px',
-    '--md-app-control-radius': '999px',
+    '--md-app-card-radius': 'var(--md-sys-shape-corner-medium)',
+    '--md-app-card-radius-small': 'var(--md-sys-shape-corner-small)',
+    '--md-app-control-radius': 'var(--md-sys-shape-corner-full)',
+    // M3 经典长名。仓库既有样式引用这套，作为唯一真值。
     '--md-sys-shape-corner-none': '0',
     '--md-sys-shape-corner-extra-small': '4px',
     '--md-sys-shape-corner-small': '8px',
@@ -386,24 +386,35 @@ export function buildMaterialThemeTokens(
     '--md-sys-shape-corner-large': '16px',
     '--md-sys-shape-corner-large-increased': '20px',
     '--md-sys-shape-corner-extra-large': '28px',
+    // 用 9999px 而非上游的 50cqmin：cqmin 依赖祖先 container-type，本仓库只有
+    // overview-layout 一处设了容器，其余场景会回退到视口尺寸再被 border-radius 钳制。
     '--md-sys-shape-corner-full': '9999px',
+    // M3 Expressive 短名。md-gb-* 组件按这套读取，指向长名以免两套值漂移。
+    '--md-sys-shape-corner-xs': 'var(--md-sys-shape-corner-extra-small)',
+    '--md-sys-shape-corner-sm': 'var(--md-sys-shape-corner-small)',
+    '--md-sys-shape-corner-md': 'var(--md-sys-shape-corner-medium)',
+    '--md-sys-shape-corner-lg': 'var(--md-sys-shape-corner-large)',
+    '--md-sys-shape-corner-lg-increased': 'var(--md-sys-shape-corner-large-increased)',
+    '--md-sys-shape-corner-xl': 'var(--md-sys-shape-corner-extra-large)',
+    // Expressive 新增的两档，M3 经典命名里没有对应项。
+    '--md-sys-shape-corner-xl-increased': '32px',
+    '--md-sys-shape-corner-xxl': '48px',
     '--md-app-elevation-1': `0 1px 2px color-mix(in srgb, ${colors.shadow} 30%, transparent), 0 1px 3px 1px color-mix(in srgb, ${colors.shadow} 15%, transparent)`,
     '--md-app-elevation-2': `0 1px 2px color-mix(in srgb, ${colors.shadow} 30%, transparent), 0 2px 6px 2px color-mix(in srgb, ${colors.shadow} 15%, transparent)`,
     '--md-app-elevation-3': `0 4px 8px 3px color-mix(in srgb, ${colors.shadow} 15%, transparent), 0 1px 3px color-mix(in srgb, ${colors.shadow} 30%, transparent)`,
     '--md-app-state-hover': '0.08',
-    '--md-app-state-focus': '0.12',
     '--md-app-state-pressed': '0.12',
-    '--md-app-state-dragged': '0.16',
-    '--md-app-motion-easing-standard': 'cubic-bezier(0.2, 0, 0, 1)',
-    '--md-app-motion-easing-emphasized': 'cubic-bezier(0.2, 0, 0, 1)',
-    '--md-app-motion-duration-short': '150ms',
-    '--md-app-motion-duration-medium': '250ms',
+    // 动效 token 在 src/styles/motion.scss，不在这里。内联样式无法被
+    // @media (prefers-reduced-motion) 覆盖，所以它们必须留在样式表层。
     '--md-app-font-family': typography.fontFamily,
     '--md-app-number-font-family': typography.numberFontFamily,
     '--md-ref-typeface-brand': typography.fontFamily,
     '--md-ref-typeface-plain': typography.fontFamily,
-    '--md-ref-typeface-weight-regular': '400',
-    '--md-ref-typeface-weight-medium': '500',
+    // 整体上抬一档：本仓库的排版人格偏重（自有档位用字面量 600/700，不走这几个
+    // ref 值），而 md-gb-* 组件按 ref 取字重。上抬后两者混排不跳档。
+    '--md-ref-typeface-weight-regular': '500',
+    '--md-ref-typeface-weight-medium': '600',
+    '--md-ref-typeface-weight-semibold': '600',
     '--md-ref-typeface-weight-bold': '700',
     '--md-sys-typescale-display-large-font': 'var(--md-ref-typeface-brand)',
     '--md-sys-typescale-display-large-size': '57px',
