@@ -131,6 +131,22 @@ function getNodeTags(node: NodeData): Array<{ text: string, color: string }> {
   return tags
 }
 
+// 列表行侧栏放不下全部标签。原先用 max-height 硬裁，被裁掉的没有任何提示。
+// 这里显式取前两个并给出余数，超出部分通过 title 暴露完整内容。
+const VISIBLE_TAG_LIMIT = 2
+
+function visibleNodeTags(node: NodeData) {
+  return getNodeTags(node).slice(0, VISIBLE_TAG_LIMIT)
+}
+
+function hiddenNodeTagCount(node: NodeData) {
+  return Math.max(0, getNodeTags(node).length - VISIBLE_TAG_LIMIT)
+}
+
+function hiddenNodeTagTitle(node: NodeData) {
+  return getNodeTags(node).slice(VISIBLE_TAG_LIMIT).map(tag => tag.text).join('、')
+}
+
 function tagStyle(color: string) {
   return {
     color,
@@ -285,9 +301,14 @@ function diskPercent(node: NodeData) {
 
         <div class="node-list-card__side">
           <div v-if="getNodeTags(node).length > 0" class="node-list-card__tags">
-            <span v-for="(tag, index) in getNodeTags(node)" :key="index" class="md-chip" :style="tagStyle(tag.color)">
-              {{ tag.text }}
+            <span v-for="(tag, index) in visibleNodeTags(node)" :key="index" class="md-chip" :style="tagStyle(tag.color)" :title="tag.text">
+              <span class="node-list-card__tag-text">{{ tag.text }}</span>
             </span>
+            <span
+              v-if="hiddenNodeTagCount(node) > 0"
+              class="node-list-card__tag-overflow"
+              :title="hiddenNodeTagTitle(node)"
+            >+{{ hiddenNodeTagCount(node) }}</span>
           </div>
 
           <button
@@ -328,7 +349,7 @@ function diskPercent(node: NodeData) {
   display: grid;
   min-width: 0;
   min-height: 96px;
-  grid-template-columns: minmax(240px, 0.9fr) minmax(400px, 1.55fr) minmax(300px, 1fr) minmax(140px, 0.45fr);
+  grid-template-columns: minmax(240px, 0.9fr) minmax(400px, 1.5fr) minmax(300px, 1fr) minmax(196px, 0.6fr);
   gap: 18px;
   align-items: center;
   padding: 12px 14px;
@@ -435,7 +456,10 @@ function diskPercent(node: NodeData) {
   display: flex;
   min-width: 0;
   align-items: center;
-  justify-content: space-between;
+  // 不用 space-between：那会把「标签」和「数值」推到格子两端，而数值到下一个
+  // 标签的距离反而更近，读起来像是「15.1% 内存」。四个标签字数接近，
+  // 左对齐后数值仍然成列。
+  justify-content: flex-start;
   gap: var(--md-sys-space-100);
   font-family: var(--md-sys-typescale-label-medium-font);
   font-size: var(--md-sys-typescale-label-medium-size);
@@ -473,15 +497,44 @@ function diskPercent(node: NodeData) {
 .node-list-card__tags {
   display: flex;
   min-width: 0;
-  max-height: 32px;
-  flex-wrap: wrap;
+  // 单行不折行。折行会让行高从 32px 跳到 60px，一列里出现高矮不齐的行，
+  // 而溢出的那个标签又只差几像素就能放下。改为允许标签自身收缩并省略。
+  flex-wrap: nowrap;
   grid-column: 1 / -1;
   gap: var(--md-sys-space-50);
   overflow: hidden;
 }
 
+.node-list-card__tag-text {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 余数提示。原先这三个标签靠 max-height: 32px 硬裁，被裁掉的两个没有任何
+// 提示，等于信息静默丢失。现在最多展示两个 + 一个余数标记。
+.node-list-card__tag-overflow {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-small-font);
+  font-size: var(--md-sys-typescale-label-small-size);
+  font-weight: var(--md-sys-typescale-label-small-weight);
+  letter-spacing: var(--md-sys-typescale-label-small-tracking);
+  white-space: nowrap;
+}
+
+// 余数标记自身不收缩，空间不够时让标签先收缩。
 .node-list-card__tags .md-chip {
+  min-width: 0;
   min-height: 32px;
+  flex: 0 1 auto;
+  // 侧栏只有 208px，两个标签加余数标记按默认内边距只差 2px 就要省略，
+  // 那点省略没有信息量、只是噪声。收紧左右内边距换回余量。
+  padding: 5px 9px;
 }
 
 .node-list-card__chart-button {
@@ -553,18 +606,24 @@ function diskPercent(node: NodeData) {
     flex-basis: calc(100% - 86px);
   }
 
+  // 移动端也保持两列。收成一列会让单个节点占到 533px，而同样宽度下卡片
+  // 视图只占 345px，列表反而更费屏幕。
   .node-list-card__metrics {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .node-list-card__side {
-    grid-template-columns: 1fr;
+    // 移动端侧栏改为单行：标签在左、图表按钮在右。用 grid 的话按钮会独占
+    // 一行，白多出 48px。
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--md-sys-space-100);
   }
 
-  .node-list-card__chart-button {
-    grid-row: auto;
-    grid-column: auto;
-    justify-self: flex-start;
+  .node-list-card__tags {
+    flex: 1 1 auto;
   }
 
   .node-list-card__offline-overlay {

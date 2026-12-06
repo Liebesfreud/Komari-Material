@@ -460,7 +460,10 @@ function diskPercent(node: NodeData) {
   display: flex;
   min-width: 0;
   align-items: center;
-  justify-content: space-between;
+  // 同列表视图：这对标签与数值不能被推到格子两端。双栏卡片更宽（格子约 170px），
+  // space-between 会让这一对相隔 111px，而到下一个标签只隔 4px，读起来是
+  // 「22.0% 内存」。标签字数接近，左对齐后数值依然成列。
+  justify-content: flex-start;
   gap: var(--md-sys-space-75);
   font-family: var(--md-sys-typescale-label-small-font);
   font-size: var(--md-sys-typescale-label-small-size);
@@ -490,12 +493,10 @@ function diskPercent(node: NodeData) {
 .node-compact-card__tags {
   display: flex;
   min-width: 0;
-  max-height: 26px;
   flex: 1 1 auto;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--md-sys-space-50);
-  overflow: hidden;
 }
 
 .node-compact-card__tags .md-chip {
@@ -572,12 +573,6 @@ function diskPercent(node: NodeData) {
   .node-compact-card__offline-overlay {
     flex-wrap: wrap;
     text-align: center;
-  }
-}
-
-@media (max-width: 420px) {
-  .node-compact-card__metrics {
-    grid-template-columns: 1fr;
   }
 }
 </style>
