@@ -208,7 +208,7 @@ const chartOption = computed(() => ({
   font-size: 20px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 599.98px) {
   .dashboard-trend {
     height: 230px;
   }

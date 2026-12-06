@@ -58,7 +58,7 @@ function handleButtonClick(action: string) {
     }"
   >
     <div class="material-top-app-bar__inner" :style="barStyle">
-      <button class="material-brand" type="button" aria-label="返回首页" @click="router.push('/')">
+      <button class="material-brand" type="button" :aria-label="`${brandTitle} · 返回首页`" @click="router.push('/')">
         <span class="material-brand__mark" aria-hidden="true">
           <img class="material-brand__avatar" :src="siteFavicon" alt="">
         </span>
@@ -67,7 +67,7 @@ function handleButtonClick(action: string) {
         </span>
       </button>
 
-      <nav class="material-top-app-bar__actions" aria-label="全局操作">
+      <div class="material-top-app-bar__actions" role="group" aria-label="全局操作">
         <button
           class="material-icon-button"
           type="button"
@@ -110,7 +110,7 @@ function handleButtonClick(action: string) {
           <span class="material-symbols-rounded">login</span>
           <span class="material-login-button__label">登录</span>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 </template>
@@ -262,7 +262,7 @@ function handleButtonClick(action: string) {
   font-size: 18px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 599.98px) {
   .material-top-app-bar__inner {
     gap: var(--md-sys-space-100);
     padding: 8px 16px;

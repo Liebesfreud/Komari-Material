@@ -488,7 +488,7 @@ onUnmounted(() => {
   transform: translateY(8px);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 599.98px) {
   .material-back-top {
     right: 16px;
     bottom: 16px;

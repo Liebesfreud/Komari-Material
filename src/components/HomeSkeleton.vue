@@ -189,7 +189,7 @@ const appStore = useAppStore()
 .home-skeleton__general--comfortable .home-skeleton__general-card {
   min-height: 220px;
 
-  @media (max-width: 639px) {
+  @media (max-width: 599.98px) {
     min-height: 148px;
   }
 
@@ -263,7 +263,7 @@ const appStore = useAppStore()
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 599.98px) {
   .home-skeleton__general-card--speed > .home-skeleton__line--lg {
     height: calc(12px * 1.3);
   }
@@ -431,7 +431,7 @@ const appStore = useAppStore()
   height: 12px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 599.98px) {
   .home-skeleton__search {
     width: 180px;
   }

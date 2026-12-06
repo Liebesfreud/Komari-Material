@@ -133,6 +133,41 @@ function clearSearch() {
   debouncedSearchText.value = ''
 }
 
+// 单选组键盘可达。原本每组 N 个按钮就有 N 个 Tab 停靠点，与 role="radio" 的
+// 期望行为（组内只有一个停靠点 + 方向键切换）不符。选中通过点击目标按钮完成，
+// 因此这个处理器对分组 tab 与视图切换都能复用，不与具体 store 字段耦合。
+function handleRadioGroupKeydown(event: KeyboardEvent) {
+  if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key))
+    return
+
+  const container = event.currentTarget as HTMLElement
+  const radios = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="radio"]'))
+  if (!radios.length)
+    return
+
+  event.preventDefault()
+  const current = radios.findIndex(radio => radio.getAttribute('aria-checked') === 'true')
+  const index = current >= 0 ? current : 0
+
+  let next: number
+  if (event.key === 'Home') {
+    next = 0
+  }
+  else if (event.key === 'End') {
+    next = radios.length - 1
+  }
+  else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+    next = (index + 1) % radios.length
+  }
+  else {
+    next = (index - 1 + radios.length) % radios.length
+  }
+
+  const target = radios[next]
+  target?.click()
+  target?.focus()
+}
+
 function handleNodeClick(node: typeof nodesStore.nodes[number]) {
   router.push({ name: 'instance-detail', params: { id: node.uuid } })
 }
@@ -180,7 +215,13 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
 
       <section class="node-info">
         <div class="node-toolbar">
-          <div v-if="showGroupTabs" class="md-tab-row node-toolbar__groups" role="radiogroup" aria-label="节点分组">
+          <div
+            v-if="showGroupTabs"
+            class="md-tab-row node-toolbar__groups"
+            role="radiogroup"
+            aria-label="节点分组"
+            @keydown="handleRadioGroupKeydown"
+          >
             <button
               v-for="group in groups"
               :key="group.name"
@@ -188,6 +229,7 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
               :class="{ 'is-active': appStore.nodeSelectedGroup === group.name }"
               role="radio"
               :aria-checked="appStore.nodeSelectedGroup === group.name"
+              :tabindex="appStore.nodeSelectedGroup === group.name ? 0 : -1"
               type="button"
               @click="appStore.nodeSelectedGroup = group.name"
             >
@@ -196,9 +238,11 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
           </div>
 
           <div class="node-toolbar__actions">
-            <label class="node-toolbar__search" aria-label="搜索节点">
+            <div class="node-toolbar__search" role="search">
+              <label class="sr-only" for="node-search-input">搜索节点</label>
               <span class="material-symbols-rounded" aria-hidden="true">search</span>
               <input
+                id="node-search-input"
                 type="search"
                 placeholder="搜索节点"
                 :value="searchText"
@@ -214,9 +258,14 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
               >
                 <span class="material-symbols-rounded" aria-hidden="true">close</span>
               </button>
-            </label>
+            </div>
 
-            <div class="md-segmented-control node-toolbar__view-toggle" role="radiogroup" aria-label="节点视图">
+            <div
+              class="md-segmented-control node-toolbar__view-toggle"
+              role="radiogroup"
+              aria-label="节点视图"
+              @keydown="handleRadioGroupKeydown"
+            >
               <button
                 class="md-segmented-control__button"
                 :class="{ 'is-active': appStore.nodeViewMode === 'card' }"
@@ -486,7 +535,7 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 599.98px) {
   .node-toolbar {
     flex-wrap: wrap;
     gap: var(--md-sys-space-100);

@@ -176,6 +176,7 @@ const storageInfo = computed<InfoItem[]>(() => [
           <button
             class="md-segmented-control__button instance-charts__tab"
             :class="{ 'is-active': chartView === 'load' }"
+            :aria-pressed="chartView === 'load'"
             type="button"
             @click="chartView = 'load'"
           >
@@ -184,6 +185,7 @@ const storageInfo = computed<InfoItem[]>(() => [
           <button
             class="md-segmented-control__button instance-charts__tab"
             :class="{ 'is-active': chartView === 'ping' }"
+            :aria-pressed="chartView === 'ping'"
             type="button"
             @click="chartView = 'ping'"
           >

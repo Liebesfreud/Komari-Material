@@ -336,7 +336,7 @@ onUnmounted(() => pauseRefreshTimer())
 .general-info--comfortable .general-card {
   min-height: 220px;
 
-  @media (max-width: 639px) {
+  @media (max-width: 599.98px) {
     min-height: 148px;
   }
 
@@ -669,7 +669,7 @@ onUnmounted(() => pauseRefreshTimer())
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 599.98px) {
   .general-card__heading {
     font-size: 12px;
 

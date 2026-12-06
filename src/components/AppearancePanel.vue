@@ -1051,7 +1051,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 599.98px) {
   .appearance-panel {
     min-height: calc(88vh - 104px);
     grid-template-rows: auto auto auto;

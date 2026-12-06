@@ -1153,7 +1153,7 @@ function openNode(uuid: string): void {
   margin: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 599.98px) {
   .dashboard-dialog,
   .dashboard-dialog__section {
     gap: 18px;

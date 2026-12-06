@@ -533,7 +533,7 @@ function diskPercent(node: NodeData) {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 599.98px) {
   .node-list {
     gap: var(--md-sys-space-100);
   }

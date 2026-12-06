@@ -233,7 +233,7 @@ const safePoliceUrl = computed(() => sanitizeNavigationUrl(appStore.policeUrl))
   transition: color var(--md-app-motion-duration-short) var(--md-app-motion-easing-standard);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 599.98px) {
   .material-footer {
     margin-top: 40px;
   }
