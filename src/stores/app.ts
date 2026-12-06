@@ -1,6 +1,6 @@
 import type { MeInfo, PublicSettings } from '@/utils/api'
 import type { ByteDecimalsConfig, UptimeFormat } from '@/utils/helper'
-import type { MaterialDensity, MonetColorMode } from '@/utils/materialTheme'
+import type { MaterialDensity, MonetColorMode, MotionLevel } from '@/utils/materialTheme'
 import { usePreferredDark, useStorageAsync } from '@vueuse/core'
 import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
@@ -28,6 +28,7 @@ interface AppearanceSettingsOverrides {
   monetPalette?: string
   materialSeedColor?: string
   materialDensity?: MaterialDensity
+  motionLevel?: MotionLevel
   topDataPanel?: TopDataPanel
   cardSurfaceStyle?: CardSurfaceStyle
   cardOpacity?: number
@@ -309,6 +310,11 @@ const useAppStore = defineStore('app', () => {
       }
     }
     return 'compact'
+  })
+
+  const motionLevel = computed<MotionLevel>(() => {
+    const level = themeSettings.value.motionLevel
+    return level === 'reduced' || level === 'off' ? level : 'full'
   })
 
   const topDataPanel = computed<TopDataPanel>(() => {
@@ -883,6 +889,7 @@ const useAppStore = defineStore('app', () => {
     wallpaperSeedSourceUrl,
     wallpaperSeedError,
     materialDensity,
+    motionLevel,
     topDataPanel,
     cardSurfaceStyle,
     cardOpacity,

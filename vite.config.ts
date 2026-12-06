@@ -18,6 +18,40 @@ const fs = require('node:fs')
 const archiver = require('archiver')
 
 /**
+ * 让 @material/web 的 labs/gb 组件在当前构建下可用。
+ *
+ * 这些组件用 import attributes 引样式：
+ *   import buttonStyles from './button.css' with { type: 'css' }
+ * 而 Vite 的 vite:css-post 在 build 与 serve 两种模式下都不会给 CSS 模块任何
+ * 导出，于是这条导入拿到的永远是 undefined —— 组件能挂载，但样式全丢，
+ * 而且没有任何报错。
+ *
+ * 每个 *.css 旁边都有同名的 *.cssresult.js，同时导出 `styles`（CSSResult）
+ * 与 `export default styles.styleSheet`（CSSStyleSheet，正是 with { type: 'css' }
+ * 的等价物）。上游自己在源码里把这条写法留成了注释，标注为 google3-only。
+ * 这里把导入改写成那条写法即可。
+ */
+function materialWebLabCssModule(): Plugin {
+  const LABS_GB = /@material\/web\/labs\/gb\//
+  const CSS_MODULE_IMPORT = /(from\s*['"])([^'"]+)\.css(['"])\s*with\s*\{\s*type:\s*['"]css['"]\s*\}/g
+
+  return {
+    name: 'material-web-labs-gb-css-module',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!LABS_GB.test(id) || !code.includes('type: \'css\''))
+        return null
+
+      const rewritten = code.replace(CSS_MODULE_IMPORT, '$1$2.cssresult.js$3')
+      if (rewritten === code)
+        return null
+
+      return { code: rewritten, map: null }
+    },
+  }
+}
+
+/**
  * 获取当前 Git commit hash（短格式）
  */
 function getCommitHash(): string {
@@ -175,6 +209,7 @@ export default defineConfig(({ mode }) => {
       __BUILD_GIT_HASH__: JSON.stringify(getCommitHash()),
     },
     plugins: [
+      materialWebLabCssModule(),
       vue({
         template: {
           compilerOptions: {

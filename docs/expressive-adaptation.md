@@ -289,3 +289,65 @@ V-01 图表桥 ─> V-02 / V-03 / V-04 ─> V-05
 | 4   | Google 官方 M3 Expressive 的 spring 参数表（stiffness / damping 具体数值）                         | P-05 的 4 条曲线是按公开设计原则（spatial 欠阻尼、effects 临界阻尼）数值推导，**不是官方数值**                  |
 | 5   | `App.vue:44` 的 UnoCSS `transition-[opacity,transform]` 在新构建里是否真产出 `transition-property` | 本地 `dist/` 是 2026-10-05 的过期产物，早于引入该类的提交 `6e55f14`，不能作为证据；需 `pnpm build` 后查产出 CSS |
 | 6   | `material-symbols-rounded.woff2` 是否真为可变字体                                                  | 已解析确认无 `fvar`/`gvar`（静态实例），但需浏览器实测 `FILL=1` 是否变实心以完成闭环                            |
+
+---
+
+## 七、实施状态
+
+截至 `1.5.3` 之后的第一轮实施，已完成与剩余如下。判定标准是「能否在不做浏览器视觉回归的前提下确认正确」——
+本仓库是数据驱动的监控主题，脱离 Komari 后端无法渲染真实页面，所以纯 CSS 外观级的改动一律留待人工目检。
+
+### 已完成
+
+| 编号       | 条目            | 说明                                                                                                            |
+| ---------- | --------------- | --------------------------------------------------------------------------------------------------------------- |
+| P-01       | 锁精确版本      | `@material/web` 2.5.0，lockfile 变更 14+/6-，新增 `@lit/context@1.1.6`                                          |
+| P-02       | shape 短名      | 8 个 Expressive 短名指向经典长名；`full` 保持 9999px                                                            |
+| P-03       | motion 移出内联 | 新建 `src/styles/motion.scss`，`main.scss` 以 `@use` 引入                                                       |
+| P-04       | motion 映射     | `short→short3`、`medium→medium1`、`emphasized→emphasized-decelerate`                                            |
+| P-05       | 弹簧曲线        | 4 条复合 token，`@supports` 回退 + 分级降级                                                                     |
+| P-07       | color-mix 单位  | `calc(var(--md-app-state-hover) * 100%)`                                                                        |
+| P-08       | canvas 字体     | 改读 `appStore.numberFontFamily`                                                                                |
+| P-09       | 死规则          | 删除不存在的 `::part(field)`                                                                                    |
+| P-10       | 死变量          | 删 3 个零引用变量，保留 `density-scale`                                                                         |
+| T-04       | 字重人格        | ref 字重整体上抬一档并补 semibold                                                                               |
+| T-06       | shape 收敛      | 41 处 `border-radius` 等值替换                                                                                  |
+| T-07       | space 收敛      | 177 处 `gap` 收敛 + 19 个 space token                                                                           |
+| M-01       | 装饰位弹簧      | 标签下划线、色板 hover、面板入场                                                                                |
+| M-02/M-03  | 功能性锁定      | 进度条长度固定 effects 曲线并注明禁改                                                                           |
+| M-04       | 硬编码时长      | 5 处全部换 token                                                                                                |
+| M-05       | reduced-motion  | 单点收口 + 补 InstanceDetail 的缺口 + 合并重复 shimmer                                                          |
+| B-01       | build.target    | 显式 chrome113/edge113/firefox115/safari17.2                                                                    |
+| B-05       | 动效档位配置    | `motionLevel`（full/reduced/off）已接入 store 与 `html[data-motion]`                                            |
+| C-01       | Vite 插件       | 已实现，并以临时引入 `md-gb-divider` 构建验证：无 MISSING_EXPORT，组件 CSS 与元素注册均进入产物                 |
+| L-01       | 断点（部分）    | 640/639 统一到 599.98；`1024→840` 未做，见下方                                                                  |
+| L-05       | 单选组键盘      | 分组 tab 与视图切换补 roving tabindex + 方向键                                                                  |
+| L-07       | 焦点与语义      | `aria-pressed`、`nav→role=group`、Label in Name、搜索框语义、去掉 `outline:none`                                |
+| V-01～V-06 | 图表            | 新建 `chartTokens.ts`；4 组错配渐变修正；分线/准星改语义派生；强调色改 HCT 生成；tooltip 圆角统一；动画时长收口 |
+
+顺带修的既存缺陷：`Header` 的 `color-mix` 百分比槽位缺单位（整条 `background` 非法）、`WorldMapChart` 把 CSS 变量写进 canvas 字体、`WorldMapNodeMenu` 卸掉焦点环、搜索框 `<label>` 包可交互元素。
+
+`scripts/material-symbols.mjs` 的扫描器同时修了误报：注释与模块说明符里的单词不再被当成图标用法。
+`@material/web/labs/gb/` 这个路径里的 `labs` 恰好是一个图标名，不修的话任何 gb 组件导入都会阻断构建。
+改动后图标集合仍是 179 个 / 19840 字节，与改动前完全一致（证明只去掉了误报，没丢真图标）；
+注入一个真实新图标时 `icons:check` 仍会正确报错。
+
+### 未完成，及原因
+
+| 编号           | 条目                                         | 未做原因                                                                                                                                                                                         |
+| -------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| L-01（余下）   | `1024→840`、移除 420/360/520/700             | 概览五列横条在 840px 下每卡约 168px，`title-large` 数字会被省略号截断。这一档的正确值要靠目检定，不能靠推算                                                                                      |
+| L-02/L-03/L-04 | appbar / toolbar / 合并第二套顶栏            | 组件未发布、scss 未随包分发，等于长期维护两份上游实现；且属结构性重写，必须目检                                                                                                                  |
+| L-06           | 触摸目标 48dp                                | 抬高 40→48 会改变工具栏与分段控件高度，骨架屏需同步，属外观级改动                                                                                                                                |
+| L-08           | 概览松弛化                                   | 是设计取舍（哪些区域放圆角、哪些必须保持紧凑），需要看图判断                                                                                                                                     |
+| T-02/T-03      | 12 个 fixed 角色、surface container 交由 MCU | 只在采用 `md-gb-*` 组件时才被消费（实测 25 个组件都读 `primary-fixed` 等）。当前未接入组件，加了就是无人使用的 token                                                                             |
+| T-05           | emphasized 排版档                            | `-axes: "ROND"` 在当前字体下会被静默忽略（`@fontsource-variable/roboto` 只有 ital/wdth/wght 三轴）                                                                                               |
+| T-08           | 密度系统补洞                                 | 依赖 L-01 定稿的断点值                                                                                                                                                                           |
+| B-04           | 可变图标字体                                 | 会把 zip 从 19.8 KB 拉到 500 KB 量级，属产品体积决策                                                                                                                                             |
+| C-02～C-06     | `md-gb-*` 组件替换                           | 插件已验证可用，但替换会改动活跃 UI 且在 shadow DOM 内锁死动效（`md-gb-button` 350ms 过冲、switch 75ms），无法在本环境目检。建议按 C-04 → C-05 → C-03 → C-02 → C-06 的顺序逐项推进，每项单独目检 |
+
+### 验证记录
+
+每一步都以 `pnpm lint`（0 warnings / 0 errors）+ `pnpm build` + `pnpm test`（9 pass）作为门禁。
+产物侧额外确认：`--md-sys-motion-*` 与 `@supports` 弹簧块、`prefers-reduced-motion` 覆盖块、
+`[data-motion=reduced|off]` 两档均进入 `dist/assets/index-*.css`。

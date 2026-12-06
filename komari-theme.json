@@ -33,6 +33,7 @@
       { "key": "fullWidth", "name": "内容占满可用宽度", "type": "switch", "default": false, "help": "启用后页面内容会使用全部可用宽度；关闭时同时受最大页面宽度限制" },
       { "key": "maxPageWidth", "name": "内容最大宽度", "type": "string", "default": "1800px", "help": "填写 CSS 宽度值，例如 1800px、100rem 或 100%；无效值会自动回退为 1800px" },
       { "key": "materialDensity", "name": "界面信息密度", "type": "select", "default": "compact", "options": "compact,comfortable", "help": "compact（紧凑）适合监控台，comfortable（舒展）会增加留白" },
+      { "key": "motionLevel", "name": "界面动效强度", "type": "select", "default": "full", "options": "full,reduced,off", "help": "full（弹簧动效）、reduced（不弹，位移类无回弹）或 off（位移基本瞬时）；系统的「减少动态效果」偏好始终会被尊重" },
       { "name": "颜色与字体", "type": "title" },
       { "key": "monetColorMode", "name": "主题配色来源", "type": "select", "default": "seed", "options": "seed,palette,wallpaper", "help": "seed（手动种子色）、palette（内置调色盘）或 wallpaper（从当前图片壁纸取色）；壁纸取色需要图片背景且远程图片允许跨域读取" },
       { "key": "monetPalette", "name": "备用调色盘", "type": "select", "default": "material-teal", "options": "coral-red,sunset-orange,amber-gold,olive-green,lime-green,forest-green,material-teal,sky-blue,ocean-blue,indigo-blue,material-purple,violet-purple,magenta-pink,rose-pink,plum-purple,earth-brown,slate-gray,graphite-gray", "help": "配色来源为 palette 时直接使用；wallpaper 取色失败时使用此调色盘作为回退" },

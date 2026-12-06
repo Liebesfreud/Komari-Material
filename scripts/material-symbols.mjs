@@ -21,8 +21,15 @@ async function scan(directory) {
     }
     else if (/\.(?:vue|ts)$/.test(entry.name)) {
       const source = await readFile(path, 'utf8')
+      // 注释与 import 说明符里的单词不是图标用法。典型例子：
+      // '@material/web/labs/gb/components/...' 里的 labs 恰好是一个图标名，
+      // 会让子集凭空多收一个图标，并让 icons:check 阻断构建。
+      const scannable = source
+        .replace(/\/\*[\s\S]*?\*\//g, ' ')
+        .replace(/(^|[^:])\/\/.*$/gm, '$1 ')
+        .replace(/(['"])(?:@[\w.-]+(?:\/[\w.-]+)+|\.[\w./-]+)\1/g, ' ')
       // Include all matching tokens so dynamic icon maps and template branches are covered.
-      for (const [token] of source.matchAll(/\b[a-z0-9_]+\b/g)) {
+      for (const [token] of scannable.matchAll(/\b[a-z0-9_]+\b/g)) {
         if (knownIcons.has(token))
           usedIcons.add(token)
       }

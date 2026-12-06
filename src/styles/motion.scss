@@ -148,6 +148,27 @@
   }
 }
 
+// 用户在主题设置里选择的动效强度（html[data-motion]，由 Provider.vue 下发）。
+// 用属性选择器而不是内联变量：内联会压过下面那段 prefers-reduced-motion，
+// 两者就无法叠加了。这里排在上面 :root 与 @supports 之后，同特异性下靠
+// 源码顺序胜出。
+[data-motion='reduced'] {
+  // 不弹，但保留原有节奏
+  --md-app-spring-spatial-fast: 400ms var(--md-sys-motion-easing-standard);
+  --md-app-spring-spatial-default: 550ms var(--md-sys-motion-easing-standard);
+  --md-app-spring-spatial-expressive: 600ms var(--md-sys-motion-easing-standard);
+}
+
+[data-motion='off'] {
+  // 位移基本瞬时，只留颜色/透明度反馈
+  --md-app-spring-spatial-fast: 1ms var(--md-sys-motion-easing-standard);
+  --md-app-spring-spatial-default: 1ms var(--md-sys-motion-easing-standard);
+  --md-app-spring-spatial-expressive: 1ms var(--md-sys-motion-easing-standard);
+  --md-app-spring-effects: 100ms var(--md-sys-motion-easing-standard);
+  --md-app-motion-duration-short: 100ms;
+  --md-app-motion-duration-medium: 100ms;
+}
+
 // 单点收口，代替原先散在各组件里的逐选择器 transition: none。
 // 分级降级而不是全局一刀切：全局 * { transition-duration: 1ms !important }
 // 对 shadow DOM 无效，而且会把「什么变了」这类有用的状态反馈一并杀掉。

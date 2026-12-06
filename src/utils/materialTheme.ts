@@ -9,6 +9,14 @@ import {
 export const DEFAULT_MATERIAL_SEED_COLOR = '#006A60'
 export type MaterialDensity = 'compact' | 'comfortable'
 export type MonetColorMode = 'seed' | 'palette' | 'wallpaper'
+/**
+ * 动效强度。
+ * - full：静止时用弹簧曲线（默认）
+ * - reduced：不弹，位移类回落为无回弹曲线
+ * - off：位移类基本瞬时，只保留颜色/透明度反馈
+ * 系统级 prefers-reduced-motion 仍然独立生效，用户显式选择可覆盖它。
+ */
+export type MotionLevel = 'full' | 'reduced' | 'off'
 export type MonetPaletteName = keyof typeof MONET_PALETTES
 
 export const MONET_PALETTES = {

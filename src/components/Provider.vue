@@ -206,6 +206,16 @@ watch(
   { immediate: true },
 )
 
+// 动效强度用 data 属性下发，具体降级规则写在 src/styles/motion.scss。
+// 用属性而不是内联变量：动画 token 必须留在样式表层才能被媒体查询覆盖。
+watch(
+  () => appStore.motionLevel,
+  (level) => {
+    document.documentElement.setAttribute('data-motion', level)
+  },
+  { immediate: true },
+)
+
 watch(
   [() => appStore.backgroundEnabled, isDark],
   ([enabled, dark]) => {
