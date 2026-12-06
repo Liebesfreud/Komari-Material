@@ -1,21 +1,18 @@
 <script setup lang="ts">
 import type { NetworkRateHistoryPoint } from '@/stores/nodes'
+import type { CurvePoint } from '@/utils/sparklineCurve'
 import { useNow } from '@vueuse/core'
 import { computed } from 'vue'
 import { useAppStore } from '@/stores/app'
 import { NETWORK_RATE_HISTORY_WINDOW_MS } from '@/stores/nodes'
 import { formatBytesPerSecondWithConfig } from '@/utils/helper'
+import { buildCurvePath } from '@/utils/sparklineCurve'
 
 const props = defineProps<{
   points: readonly NetworkRateHistoryPoint[]
 }>()
 
 type RateDirection = 'up' | 'down'
-
-interface SparklinePoint {
-  x: number
-  y: number
-}
 
 interface SparklineData {
   areaPath: string
@@ -50,7 +47,7 @@ function buildSparkline(direction: RateDirection, topValue: number): SparklineDa
   const graphWidth = SPARKLINE_WIDTH - SPARKLINE_PADDING_X * 2
   const graphHeight = SPARKLINE_BASELINE_Y - SPARKLINE_PADDING_TOP
   const baselineY = SPARKLINE_BASELINE_Y
-  const points: SparklinePoint[] = recentPoints.value.map((point, index) => {
+  const points: CurvePoint[] = recentPoints.value.map((point, index) => {
     const value = direction === 'up' ? point.up : point.down
     const x = recentPoints.value.length === 1
       ? SPARKLINE_WIDTH / 2
@@ -63,9 +60,7 @@ function buildSparkline(direction: RateDirection, topValue: number): SparklineDa
   if (points.length === 0)
     return { areaPath: '', linePath: '' }
 
-  const linePath = points
-    .map((point, index) => `${index === 0 ? 'M' : 'L'} ${formatSvgNumber(point.x)} ${formatSvgNumber(point.y)}`)
-    .join(' ')
+  const linePath = buildCurvePath(points, { minY: SPARKLINE_PADDING_TOP, maxY: baselineY })
   const firstPoint = points[0]
   const lastPoint = points[points.length - 1]
   const areaPath = points.length > 1 && firstPoint && lastPoint
