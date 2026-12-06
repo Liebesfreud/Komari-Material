@@ -141,7 +141,7 @@ function handleButtonClick(action: string) {
   min-height: 64px;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
   margin: 0 auto;
   padding: 8px clamp(16px, 2.4vw, 32px);
 }
@@ -151,7 +151,7 @@ function handleButtonClick(action: string) {
   flex: 1 1 auto;
   min-width: 0;
   align-items: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
   border: 0;
   padding: 0;
   color: var(--md-sys-color-on-surface);
@@ -207,7 +207,7 @@ function handleButtonClick(action: string) {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 2px;
+  gap: var(--md-sys-space-25);
 }
 
 .material-top-app-bar__actions .material-icon-button {
@@ -220,7 +220,7 @@ function handleButtonClick(action: string) {
   height: 40px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   border: 0;
   border-radius: var(--md-sys-shape-corner-full);
   margin-left: 4px;
@@ -264,12 +264,12 @@ function handleButtonClick(action: string) {
 
 @media (max-width: 640px) {
   .material-top-app-bar__inner {
-    gap: 8px;
+    gap: var(--md-sys-space-100);
     padding: 8px 16px;
   }
 
   .material-brand {
-    gap: 8px;
+    gap: var(--md-sys-space-100);
   }
 
   .material-brand__mark {

@@ -108,7 +108,7 @@ const appStore = useAppStore()
       color-mix(in srgb, var(--md-sys-color-surface) 55%, transparent) 50%,
       transparent 100%
     );
-    animation: home-skeleton-shimmer 1.4s ease-in-out infinite;
+    animation: md-skeleton-shimmer 1.4s ease-in-out infinite;
   }
 }
 
@@ -298,14 +298,14 @@ const appStore = useAppStore()
 .home-skeleton__nodes {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--md-sys-space-175);
   padding: 16px;
 }
 
 .home-skeleton__toolbar {
   display: flex;
   flex-wrap: nowrap;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   align-items: center;
   justify-content: space-between;
 }
@@ -314,13 +314,13 @@ const appStore = useAppStore()
   flex: 1 1 auto;
   min-width: 0;
   height: 40px;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 .home-skeleton__toolbar-actions {
   display: flex;
   flex: 0 0 auto;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   align-items: center;
   margin-left: auto;
 }
@@ -328,13 +328,13 @@ const appStore = useAppStore()
 .home-skeleton__search {
   width: min(42vw, 280px);
   height: 40px;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 .home-skeleton__toggle {
   width: 132px;
   height: 40px;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 .home-skeleton__grid {
@@ -351,7 +351,7 @@ const appStore = useAppStore()
   display: flex;
   min-height: 280px;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
   border-radius: var(--md-app-card-radius);
   padding: var(--md-app-card-padding);
   background: var(--md-sys-color-surface-container);
@@ -360,7 +360,7 @@ const appStore = useAppStore()
 .home-skeleton__node-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
 }
 
 .home-skeleton__avatar {
@@ -375,31 +375,31 @@ const appStore = useAppStore()
   min-width: 0;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .home-skeleton__chip {
   width: 52px;
   height: 24px;
   flex: 0 0 auto;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 .home-skeleton__metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--md-sys-space-150);
 }
 
 .home-skeleton__metric {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .home-skeleton__bar {
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 .home-skeleton__summary {
@@ -410,7 +410,7 @@ const appStore = useAppStore()
 
 .home-skeleton__line {
   height: 14px;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 .home-skeleton__line--lg {
@@ -438,12 +438,6 @@ const appStore = useAppStore()
 
   .home-skeleton__toggle {
     width: 120px;
-  }
-}
-
-@keyframes home-skeleton-shimmer {
-  100% {
-    transform: translateX(100%);
   }
 }
 

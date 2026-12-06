@@ -400,7 +400,7 @@ onUnmounted(() => pauseRefreshTimer())
 .dashboard-overview__notice {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   min-width: 0;
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-app-card-radius);
@@ -419,7 +419,7 @@ onUnmounted(() => pauseRefreshTimer())
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
   font-family: var(--md-sys-typescale-body-small-font);
   font-size: var(--md-sys-typescale-body-small-size);
   line-height: var(--md-sys-typescale-body-small-line-height);
@@ -481,7 +481,7 @@ onUnmounted(() => pauseRefreshTimer())
   order: 2;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   min-width: 0;
   margin-top: 8px;
 }
@@ -490,7 +490,7 @@ onUnmounted(() => pauseRefreshTimer())
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .dashboard-zone__title > .material-symbols-rounded {
@@ -516,21 +516,21 @@ onUnmounted(() => pauseRefreshTimer())
   flex: 1 1 auto;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .dashboard-zone__body--time {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
 }
 
 .dashboard-time__clock {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
 }
 
 .dashboard-time__value {
@@ -547,7 +547,7 @@ onUnmounted(() => pauseRefreshTimer())
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   border-left: 1px solid var(--md-sys-color-outline-variant);
   padding-left: 16px;
 }
@@ -563,7 +563,7 @@ onUnmounted(() => pauseRefreshTimer())
   min-width: 0;
   align-items: baseline;
   flex-direction: row;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
 }
 
 .dashboard-time__regions > div > span {
@@ -585,14 +585,14 @@ onUnmounted(() => pauseRefreshTimer())
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
   min-width: 0;
 }
 
 .dashboard-online__headline > div {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   min-width: 0;
 }
 
@@ -614,7 +614,7 @@ onUnmounted(() => pauseRefreshTimer())
 .dashboard-zone__metric-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   margin: 0;
 }
 
@@ -622,7 +622,7 @@ onUnmounted(() => pauseRefreshTimer())
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
 }
 
 .dashboard-zone__metric > span {
@@ -635,7 +635,7 @@ onUnmounted(() => pauseRefreshTimer())
 .dashboard-zone--compact .dashboard-zone__body {
   flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
 }
 
 .dashboard-zone--compact .dashboard-zone__metric-grid {
@@ -647,7 +647,7 @@ onUnmounted(() => pauseRefreshTimer())
 .dashboard-zone--compact .dashboard-zone__metric {
   align-items: baseline;
   flex-direction: row;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
 }
 
 .dashboard-zone--compact .dashboard-zone__metric > span {
@@ -696,7 +696,7 @@ onUnmounted(() => pauseRefreshTimer())
 
   .dashboard-zone__body--time {
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+    gap: var(--md-sys-space-50);
   }
 
   .dashboard-time__regions {
@@ -709,7 +709,7 @@ onUnmounted(() => pauseRefreshTimer())
   .dashboard-zone--compact .dashboard-zone__body {
     align-items: stretch;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--md-sys-space-50);
   }
 
   .dashboard-zone--compact .dashboard-zone__metric {
@@ -722,13 +722,13 @@ onUnmounted(() => pauseRefreshTimer())
 @media (max-width: 700px) {
   .dashboard-zone__body--time {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px;
+    gap: var(--md-sys-space-150);
   }
 
   .dashboard-zone--compact .dashboard-zone__body {
     align-items: stretch;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--md-sys-space-50);
   }
 }
 
@@ -739,11 +739,11 @@ onUnmounted(() => pauseRefreshTimer())
 
   .dashboard-zone__header {
     align-items: center;
-    gap: 8px;
+    gap: var(--md-sys-space-100);
   }
 
   .dashboard-online__headline {
-    gap: 8px;
+    gap: var(--md-sys-space-100);
   }
 }
 
@@ -760,12 +760,6 @@ onUnmounted(() => pauseRefreshTimer())
     border-left: 0;
     padding-top: 8px;
     padding-left: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dashboard-zone--interactive {
-    transition: none;
   }
 }
 </style>

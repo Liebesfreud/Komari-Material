@@ -151,6 +151,10 @@
 // 单点收口，代替原先散在各组件里的逐选择器 transition: none。
 // 分级降级而不是全局一刀切：全局 * { transition-duration: 1ms !important }
 // 对 shadow DOM 无效，而且会把「什么变了」这类有用的状态反馈一并杀掉。
+//
+// 这里只降级 token。关键帧动画（骨架屏微光、面板入场）的 animation: none 必须
+// 留在各自组件的 scoped 样式里：scoped 规则带属性选择器，特异性高于本文件的
+// 全局选择器，写在这里会被组件自身规则压过而静默失效。
 @media (prefers-reduced-motion: reduce) {
   :root {
     // 空间位移类塌陷为瞬时
@@ -161,17 +165,14 @@
     --md-app-motion-duration-short: 100ms;
     --md-app-motion-duration-medium: 100ms;
   }
+}
 
-  // 无限循环动效静态化
-  .home-skeleton__pulse::after,
-  .instance-detail__skeleton-line::after,
-  .instance-detail__skeleton-block::after,
-  .instance-detail__skeleton-chart::after {
-    animation: none;
-  }
-
-  // 位移入场去掉位移
-  .appearance-tab-panel {
-    animation: none;
+// 骨架屏微光。HomeSkeleton 与 InstanceDetail 原先各写了一份逐字相同的实现
+// （只有 keyframes 名字不同，且 scoped 样式里的 @keyframes 本就是全局的），
+// 合并成一份。各组件保留自己的 reduced-motion 关闭规则，因为 scoped 选择器
+// 带属性选择器、特异性高于全局规则。
+@keyframes md-skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
   }
 }

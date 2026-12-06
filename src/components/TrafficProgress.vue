@@ -175,7 +175,7 @@ const railColor = computed(() => 'var(--md-sys-color-surface-container-highest)'
 .traffic-progress {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
   width: 100%;
 
   &__rail {
@@ -183,22 +183,25 @@ const railColor = computed(() => 'var(--md-sys-color-surface-container-highest)'
     display: flex;
     overflow: hidden;
     height: 6px;
-    border-radius: 999px;
+    border-radius: var(--md-sys-shape-corner-full);
     background: var(--md-sys-color-surface-container-highest);
-    transition: background-color 250ms cubic-bezier(0.4, 0, 0.6, 1);
+    // effects 曲线：临界阻尼、单调无过冲。进度条长度编码真实用量，
+    // 禁止换成 spatial 弹簧曲线，否则会短暂显示超过真实值的量。
+    transition: background-color var(--md-app-spring-effects);
   }
 
   &__fill {
     position: relative;
     height: 100%;
+    // 同上，max-width / width 是数据几何，必须单调收敛。
     transition:
-      max-width 250ms cubic-bezier(0.4, 0, 0.6, 1),
-      width 250ms cubic-bezier(0.4, 0, 0.6, 1),
-      background-color 250ms cubic-bezier(0.4, 0, 0.6, 1);
+      max-width var(--md-app-spring-effects),
+      width var(--md-app-spring-effects),
+      background-color var(--md-app-spring-effects);
 
     &--last {
-      border-top-right-radius: 999px;
-      border-bottom-right-radius: 999px;
+      border-top-right-radius: var(--md-sys-shape-corner-full);
+      border-bottom-right-radius: var(--md-sys-shape-corner-full);
     }
   }
 

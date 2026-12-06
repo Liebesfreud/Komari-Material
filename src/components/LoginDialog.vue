@@ -206,7 +206,7 @@ function handleOAuth2Login() {
 .login-dialog__form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
 }
 
 .login-dialog__primary {
@@ -258,14 +258,14 @@ function handleOAuth2Login() {
   display: grid;
   width: 100%;
   grid-template-columns: repeat(6, minmax(34px, 1fr));
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .login-dialog__otp-input {
   width: 100%;
   height: 48px;
   border: 1px solid var(--md-sys-color-outline);
-  border-radius: 4px;
+  border-radius: var(--md-sys-shape-corner-xs);
   color: var(--md-sys-color-on-surface);
   background: var(--md-sys-color-surface);
   font-family: var(--md-app-number-font-family);
@@ -286,6 +286,6 @@ function handleOAuth2Login() {
   display: flex;
   width: 100%;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 </style>

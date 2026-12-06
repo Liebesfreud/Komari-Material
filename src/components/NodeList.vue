@@ -321,7 +321,7 @@ function diskPercent(node: NodeData) {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
 }
 
 .node-list-card {
@@ -338,7 +338,7 @@ function diskPercent(node: NodeData) {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
 }
 
 .node-list-card__status {
@@ -352,7 +352,7 @@ function diskPercent(node: NodeData) {
   min-height: 24px;
   flex: 0 0 auto;
   align-items: center;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
   padding: 0 9px;
   color: var(--md-sys-color-on-error-container);
   background: var(--md-sys-color-error-container);
@@ -381,7 +381,7 @@ function diskPercent(node: NodeData) {
   min-width: 0;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
 }
 
 .node-list-card__name {
@@ -420,7 +420,7 @@ function diskPercent(node: NodeData) {
   display: grid;
   min-width: 0;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   align-items: center;
 }
 
@@ -428,7 +428,7 @@ function diskPercent(node: NodeData) {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
 }
 
 .node-list-card__metric-head {
@@ -436,7 +436,7 @@ function diskPercent(node: NodeData) {
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   font-family: var(--md-sys-typescale-label-medium-font);
   font-size: var(--md-sys-typescale-label-medium-size);
   line-height: var(--md-sys-typescale-label-medium-line-height);
@@ -476,7 +476,7 @@ function diskPercent(node: NodeData) {
   max-height: 32px;
   flex-wrap: wrap;
   grid-column: 1 / -1;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
   overflow: hidden;
 }
 
@@ -498,7 +498,7 @@ function diskPercent(node: NodeData) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
   padding: 0 18px;
   color: var(--md-sys-color-on-surface-variant);
   background: var(--md-sys-color-surface-container-high);
@@ -535,12 +535,12 @@ function diskPercent(node: NodeData) {
 
 @media (max-width: 640px) {
   .node-list {
-    gap: 8px;
+    gap: var(--md-sys-space-100);
   }
 
   .node-list-card {
     min-height: 0;
-    gap: 14px;
+    gap: var(--md-sys-space-175);
     padding: 12px;
   }
 

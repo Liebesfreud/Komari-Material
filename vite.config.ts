@@ -205,6 +205,11 @@ export default defineConfig(({ mode }) => {
       proxy: komariProxyTarget ? createKomariProxy(komariProxyTarget) : undefined,
     },
     build: {
+      // 显式声明浏览器基线，不依赖 Vite 默认值随大版本漂移。
+      // 门槛由 color-mix()（22 个文件在用）与弹簧曲线的 linear() 决定：
+      // 两者 esbuild 都不降级，只能靠 @supports 回退，这里只保证语法目标一致。
+      target: ['chrome113', 'edge113', 'firefox115', 'safari17.2'],
+      cssTarget: ['chrome113', 'edge113', 'firefox115', 'safari17.2'],
       // 调整 chunk 大小警告阈值
       chunkSizeWarningLimit: 600,
       rollupOptions: {

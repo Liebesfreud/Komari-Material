@@ -307,7 +307,7 @@ function openPingChart() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   padding: var(--md-app-card-padding) var(--md-app-card-padding) 8px;
 }
 
@@ -316,7 +316,7 @@ function openPingChart() {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
 }
 
 .node-card__flag {
@@ -344,7 +344,7 @@ function openPingChart() {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .node-card__chart-button {
@@ -363,7 +363,7 @@ function openPingChart() {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--md-sys-space-175);
   padding: 8px var(--md-app-card-padding) var(--md-app-card-padding);
 }
 
@@ -373,7 +373,7 @@ function openPingChart() {
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
 }
 
 .node-card__tag-row {
@@ -382,7 +382,7 @@ function openPingChart() {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-body-medium-font);
   font-size: var(--md-sys-typescale-body-medium-size);
@@ -404,7 +404,7 @@ function openPingChart() {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
 }
 
 .node-card__resource-head {
@@ -481,7 +481,7 @@ function openPingChart() {
   max-width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   color: var(--md-sys-color-on-surface);
   font-weight: 500;
 }

@@ -341,7 +341,7 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
 .node-info {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--md-sys-space-175);
   padding: 16px;
 }
 
@@ -350,7 +350,7 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
 
   display: flex;
   flex-wrap: nowrap;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   align-items: center;
   justify-content: space-between;
   overflow: hidden;
@@ -359,7 +359,7 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
 .node-toolbar__actions {
   display: flex;
   flex: 0 0 auto;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   align-items: center;
   justify-content: flex-end;
   margin-left: auto;
@@ -373,9 +373,9 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
   max-width: 520px;
   height: var(--node-toolbar-control-height);
   align-items: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
   padding: 0 6px 0 16px;
   color: var(--md-sys-color-on-surface-variant);
   background: var(--md-sys-color-surface-container-high);
@@ -430,7 +430,7 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-on-surface-variant);
   background: transparent;
   cursor: pointer;
@@ -457,7 +457,7 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
   min-width: 0;
   height: 48px;
   align-items: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   overflow-x: auto;
   padding-bottom: 0;
   scrollbar-width: none;
@@ -489,14 +489,14 @@ function handleNodeClick(node: typeof nodesStore.nodes[number]) {
 @media (max-width: 640px) {
   .node-toolbar {
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--md-sys-space-100);
     overflow: visible;
   }
 
   .node-toolbar__actions {
     width: 100%;
     min-width: 0;
-    gap: 8px;
+    gap: var(--md-sys-space-100);
   }
 
   .node-toolbar__search {

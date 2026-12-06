@@ -323,7 +323,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--md-sys-shape-corner-lg);
   color: var(--md-sys-color-on-primary-container);
   background: var(--md-sys-color-primary-container);
   box-shadow: var(--md-app-elevation-2);
@@ -351,7 +351,7 @@ onUnmounted(() => {
   display: flex;
   max-width: min(420px, calc(100vw - 32px));
   flex-direction: column;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   pointer-events: none;
 }
 
@@ -359,9 +359,9 @@ onUnmounted(() => {
   display: flex;
   min-height: 48px;
   align-items: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-md);
   color: var(--md-sys-color-inverse-on-surface);
   background: var(--md-sys-color-inverse-surface);
   box-shadow: var(--md-app-elevation-2);
@@ -406,7 +406,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: var(--md-sys-shape-corner-xl);
   color: var(--md-sys-color-on-surface);
   background: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-app-elevation-3);
@@ -432,7 +432,7 @@ onUnmounted(() => {
   min-height: 64px;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   padding: 18px 20px 8px 24px;
 }
 

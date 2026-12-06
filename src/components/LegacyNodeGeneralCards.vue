@@ -149,7 +149,7 @@ const cardBlurClass = computed(() => {
   flex-direction: row-reverse;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
   padding: 12px 14px;
 
   @media (min-width: 640px) {
@@ -199,7 +199,7 @@ const cardBlurClass = computed(() => {
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
   color: var(--md-sys-color-on-surface-variant);
   font-family: var(--md-sys-typescale-label-medium-font);
   font-size: var(--md-sys-typescale-label-medium-size);
@@ -211,18 +211,18 @@ const cardBlurClass = computed(() => {
 
 .general-card__metric-stack {
   display: flex;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
 
   @media (min-width: 640px) {
     flex-direction: column;
-    gap: 6px;
+    gap: var(--md-sys-space-75);
   }
 
   div {
     display: inline-flex;
     min-width: 0;
     align-items: baseline;
-    gap: 4px;
+    gap: var(--md-sys-space-50);
   }
 
   .material-symbols-rounded {

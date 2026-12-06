@@ -562,7 +562,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   min-height: 52px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   border: 0;
   padding: 0 8px;
   color: var(--md-sys-color-on-surface-variant);
@@ -590,7 +590,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
     transform: scaleX(0.45);
     transition:
       opacity var(--md-app-motion-duration-short) var(--md-app-motion-easing-standard),
-      transform var(--md-app-motion-duration-short) var(--md-app-motion-easing-emphasized);
+      transform var(--md-app-spring-spatial-fast);
   }
 
   &:hover {
@@ -624,10 +624,10 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 .appearance-admin-hint {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   margin: 0 0 16px;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-md);
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
   font-family: var(--md-sys-typescale-body-medium-font);
@@ -645,12 +645,12 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   width: 100%;
   min-width: 0;
   gap: 0;
-  animation: appearance-panel-enter var(--md-app-motion-duration-medium) var(--md-app-motion-easing-emphasized);
+  animation: appearance-panel-enter var(--md-app-spring-spatial-default);
 }
 
 .appearance-group {
   display: grid;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   padding: 0 0 22px;
 }
 
@@ -670,7 +670,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
 
   h3 {
     margin: 0;
@@ -696,7 +696,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   overflow: hidden;
   border: 1px solid var(--md-sys-color-outline);
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-md);
   background: var(--md-sys-color-surface-container-low);
 }
 
@@ -707,7 +707,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   overflow: hidden;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
   border: 0;
   border-right: 1px solid var(--md-sys-color-outline-variant);
   padding: 0 8px;
@@ -756,7 +756,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 .appearance-range-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .appearance-field,
@@ -804,7 +804,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 .appearance-color-layout {
   display: grid;
   grid-template-columns: minmax(150px, 0.62fr) minmax(0, 1.38fr);
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   align-items: end;
 }
 
@@ -815,7 +815,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 .appearance-color-input {
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr);
-  gap: 6px;
+  gap: var(--md-sys-space-75);
 
   input[type='color'] {
     padding: 4px;
@@ -833,7 +833,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
     height: 32px;
     appearance: none;
     border: 2px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--md-sys-shape-corner-full);
     background: var(--md-sys-color-surface-variant);
     cursor: pointer;
     transition:
@@ -847,7 +847,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
       left: 6px;
       width: 16px;
       height: 16px;
-      border-radius: 999px;
+      border-radius: var(--md-sys-shape-corner-full);
       background: var(--md-sys-color-outline);
       transition:
         width var(--md-app-motion-duration-short) var(--md-app-motion-easing-standard),
@@ -871,7 +871,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 
   > span {
     display: grid;
-    gap: 2px;
+    gap: var(--md-sys-space-25);
     color: var(--md-sys-color-on-surface);
     font-family: var(--md-sys-typescale-body-medium-font);
     font-size: var(--md-sys-typescale-body-medium-size);
@@ -894,7 +894,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 .appearance-palette-grid {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .appearance-palette {
@@ -903,7 +903,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   min-width: 0;
   aspect-ratio: 1;
   border: 2px solid transparent;
-  border-radius: 16px;
+  border-radius: var(--md-sys-shape-corner-lg);
   padding: 4px;
   background: transparent;
   cursor: pointer;
@@ -911,7 +911,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   transition:
     border-color var(--md-app-motion-duration-short) var(--md-app-motion-easing-standard),
     background-color var(--md-app-motion-duration-short) var(--md-app-motion-easing-standard),
-    transform var(--md-app-motion-duration-short) var(--md-app-motion-easing-emphasized);
+    transform var(--md-app-spring-spatial-expressive);
 
   &:hover {
     background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
@@ -953,7 +953,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 }
 
 .appearance-range--prominent {
-  gap: 6px;
+  gap: var(--md-sys-space-75);
   padding: 4px 0;
   transition: opacity var(--md-app-motion-duration-short) var(--md-app-motion-easing-standard);
 
@@ -976,7 +976,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-body-medium-font);
   font-size: var(--md-sys-typescale-body-medium-size);
@@ -1020,9 +1020,9 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
   min-height: 40px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
   padding: 0 24px;
   color: var(--md-sys-color-on-surface);
   background: var(--md-sys-color-surface-container-low);
@@ -1082,7 +1082,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 
   .appearance-group__header {
     display: grid;
-    gap: 4px;
+    gap: var(--md-sys-space-50);
 
     p {
       text-align: left;
@@ -1100,7 +1100,7 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 
   .appearance-palette-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px;
+    gap: var(--md-sys-space-75);
   }
 
   .appearance-segmented__button {
@@ -1110,6 +1110,11 @@ function handleTabKeydown(event: KeyboardEvent, currentIndex: number) {
 
   .appearance-panel__footer {
     bottom: -24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .appearance-tab-panel {
+    animation: none;
   }
 }
 </style>

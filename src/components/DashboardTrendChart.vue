@@ -197,7 +197,7 @@ const chartOption = computed(() => ({
   height: 100%;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   margin: 0;
   color: var(--md-sys-color-on-surface-variant);
   font-family: var(--md-sys-typescale-body-medium-font);

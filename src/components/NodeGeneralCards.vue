@@ -357,7 +357,7 @@ onUnmounted(() => pauseRefreshTimer())
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
   color: var(--md-sys-color-on-surface);
   font-size: 20px;
   font-weight: 700;
@@ -377,7 +377,7 @@ onUnmounted(() => pauseRefreshTimer())
   flex-wrap: wrap;
   align-content: center;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   padding-top: 6px;
 }
 
@@ -418,7 +418,7 @@ onUnmounted(() => pauseRefreshTimer())
   min-width: 0;
   min-height: 26px;
   align-items: center;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   color: var(--md-sys-color-on-surface-variant);
   font-size: 17px;
   font-weight: 600;
@@ -470,7 +470,7 @@ onUnmounted(() => pauseRefreshTimer())
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
   color: var(--md-sys-color-on-surface-variant);
   font-size: 18px;
   font-weight: 600;
@@ -497,7 +497,7 @@ onUnmounted(() => pauseRefreshTimer())
   min-width: 0;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
 }
 
 .general-card__speed {
@@ -532,7 +532,7 @@ onUnmounted(() => pauseRefreshTimer())
   min-width: 0;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 
   .general-card__amount {
     flex-wrap: nowrap;
@@ -576,7 +576,7 @@ onUnmounted(() => pauseRefreshTimer())
   }
 
   .general-card__heading {
-    gap: 10px;
+    gap: var(--md-sys-space-125);
     font-size: 16px;
 
     .material-symbols-rounded {
@@ -591,11 +591,11 @@ onUnmounted(() => pauseRefreshTimer())
   }
 
   .general-card__support {
-    gap: 8px;
+    gap: var(--md-sys-space-100);
   }
 
   .general-card__direction {
-    gap: 6px;
+    gap: var(--md-sys-space-75);
     font-size: 14px;
   }
 
@@ -605,11 +605,11 @@ onUnmounted(() => pauseRefreshTimer())
   }
 
   .general-card__traffic {
-    gap: 20px;
+    gap: var(--md-sys-space-250);
   }
 
   .general-card__speed-metrics {
-    gap: 6px;
+    gap: var(--md-sys-space-75);
 
     .general-card__amount {
       --overview-number-size: 20px;
@@ -638,7 +638,7 @@ onUnmounted(() => pauseRefreshTimer())
   }
 
   .general-card__heading {
-    gap: 4px;
+    gap: var(--md-sys-space-50);
     font-size: 13px;
 
     .material-symbols-rounded {
@@ -688,7 +688,7 @@ onUnmounted(() => pauseRefreshTimer())
   .general-card__speed-metrics .general-card__amount {
     --overview-number-size: 14px;
     --overview-stat-size: 24px;
-    gap: 2px;
+    gap: var(--md-sys-space-25);
   }
 
   .general-card__stat {
@@ -704,7 +704,7 @@ onUnmounted(() => pauseRefreshTimer())
 
   .general-card__support {
     min-height: 32px;
-    gap: 4px;
+    gap: var(--md-sys-space-50);
     font-size: 12px;
     line-height: 1.3;
   }
@@ -719,13 +719,13 @@ onUnmounted(() => pauseRefreshTimer())
   }
 
   .general-card__traffic {
-    gap: 8px;
+    gap: var(--md-sys-space-100);
     padding-top: 0;
   }
 
   .general-card__traffic-row {
     flex-wrap: nowrap;
-    gap: 2px;
+    gap: var(--md-sys-space-25);
   }
 
   .general-card__direction .material-symbols-rounded,
@@ -735,7 +735,7 @@ onUnmounted(() => pauseRefreshTimer())
 
   .general-card__speed-metrics {
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+    gap: var(--md-sys-space-50);
 
     .general-card__amount {
       flex-wrap: wrap;

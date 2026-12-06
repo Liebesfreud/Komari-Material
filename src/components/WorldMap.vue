@@ -166,7 +166,7 @@ function openExpandedMap(): void {
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-md);
   color: var(--md-sys-color-on-surface-variant);
   background: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-app-elevation-1);
@@ -195,7 +195,7 @@ function openExpandedMap(): void {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   border: 1px dashed var(--md-sys-color-outline-variant);
   border-radius: 24px;
   color: var(--md-sys-color-on-surface-variant);

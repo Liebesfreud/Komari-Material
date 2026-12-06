@@ -126,7 +126,7 @@ const safePoliceUrl = computed(() => sanitizeNavigationUrl(appStore.policeUrl))
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
 }
 
 .material-footer__mark {
@@ -209,7 +209,7 @@ const safePoliceUrl = computed(() => sanitizeNavigationUrl(appStore.policeUrl))
 .material-footer__filing {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
   align-items: center;
   font-family: var(--md-sys-typescale-body-small-font);
   font-size: var(--md-sys-typescale-body-small-size);
@@ -241,7 +241,7 @@ const safePoliceUrl = computed(() => sanitizeNavigationUrl(appStore.policeUrl))
   .material-footer__inner {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: var(--md-sys-space-175);
     align-items: flex-start;
     padding: 18px 16px 24px;
   }
@@ -253,7 +253,7 @@ const safePoliceUrl = computed(() => sanitizeNavigationUrl(appStore.policeUrl))
   .material-footer__brand-copy {
     flex-direction: column;
     align-items: flex-start;
-    gap: 2px;
+    gap: var(--md-sys-space-25);
   }
 
   .material-footer__brand-copy > span {
@@ -264,7 +264,7 @@ const safePoliceUrl = computed(() => sanitizeNavigationUrl(appStore.policeUrl))
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: var(--md-sys-space-100);
     margin-left: 0;
     text-align: left;
   }

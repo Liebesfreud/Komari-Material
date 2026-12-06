@@ -207,7 +207,7 @@ const storageInfo = computed<InfoItem[]>(() => [
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   padding: 10px 16px;
 }
 
@@ -258,7 +258,7 @@ const storageInfo = computed<InfoItem[]>(() => [
 .instance-info-card__grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--md-sys-space-175);
 
   @media (min-width: 640px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -299,7 +299,7 @@ const storageInfo = computed<InfoItem[]>(() => [
 .instance-info-item__value {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
 
   img {
     width: 18px;
@@ -314,7 +314,7 @@ const storageInfo = computed<InfoItem[]>(() => [
 .instance-charts {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
   padding: 16px;
 }
 
@@ -333,7 +333,7 @@ const storageInfo = computed<InfoItem[]>(() => [
   display: flex;
   width: min(100%, 960px);
   flex-direction: column;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
   padding: var(--md-app-card-padding);
 }
 
@@ -342,7 +342,7 @@ const storageInfo = computed<InfoItem[]>(() => [
 .instance-detail__skeleton-chart {
   position: relative;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-md);
   background: color-mix(
     in srgb,
     var(--md-sys-color-surface-container-highest) 88%,
@@ -360,7 +360,7 @@ const storageInfo = computed<InfoItem[]>(() => [
       color-mix(in srgb, var(--md-sys-color-surface) 55%, transparent) 50%,
       transparent 100%
     );
-    animation: instance-skeleton-shimmer 1.4s ease-in-out infinite;
+    animation: md-skeleton-shimmer 1.4s ease-in-out infinite;
   }
 }
 
@@ -377,7 +377,7 @@ const storageInfo = computed<InfoItem[]>(() => [
 .instance-detail__skeleton-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
+  gap: var(--md-sys-space-150);
 }
 
 .instance-detail__skeleton-block {
@@ -386,12 +386,14 @@ const storageInfo = computed<InfoItem[]>(() => [
 
 .instance-detail__skeleton-chart {
   height: 280px;
-  border-radius: 16px;
+  border-radius: var(--md-sys-shape-corner-lg);
 }
 
-@keyframes instance-skeleton-shimmer {
-  100% {
-    transform: translateX(100%);
+@media (prefers-reduced-motion: reduce) {
+  .instance-detail__skeleton-line::after,
+  .instance-detail__skeleton-block::after,
+  .instance-detail__skeleton-chart::after {
+    animation: none;
   }
 }
 </style>

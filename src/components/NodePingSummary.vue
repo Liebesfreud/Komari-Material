@@ -371,7 +371,7 @@ const lossToneClass = computed<PingTone>(() => {
   display: grid;
   min-width: 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .node-ping-summary__panel {
@@ -382,9 +382,9 @@ const lossToneClass = computed<PingTone>(() => {
   display: grid;
   min-width: 0;
   container-type: inline-size;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-sm);
   padding: 8px 10px 7px;
   color: var(--ping-accent-color);
   background: var(--md-sys-color-surface-container-high);
@@ -411,14 +411,14 @@ const lossToneClass = computed<PingTone>(() => {
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
 }
 
 .node-ping-summary__label {
   display: inline-flex;
   min-width: 0;
   align-items: center;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
 
   .material-symbols-rounded {
     display: inline-flex;
@@ -427,7 +427,7 @@ const lossToneClass = computed<PingTone>(() => {
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    border-radius: 999px;
+    border-radius: var(--md-sys-shape-corner-full);
     color: var(--ping-accent-color);
     background: color-mix(in srgb, var(--ping-accent-color) 12%, transparent);
     font-size: 15px;
@@ -517,7 +517,7 @@ const lossToneClass = computed<PingTone>(() => {
     height: 20px;
     align-items: center;
     justify-content: center;
-    border-radius: 999px;
+    border-radius: var(--md-sys-shape-corner-full);
     color: var(--speed-item-color);
     background: color-mix(in srgb, var(--speed-item-color) 12%, transparent);
     font-size: 15px;
@@ -574,11 +574,11 @@ const lossToneClass = computed<PingTone>(() => {
 }
 
 .node-ping-summary--compact {
-  gap: 6px;
+  gap: var(--md-sys-space-75);
 }
 
 .node-ping-summary--compact .node-ping-summary__panel {
-  gap: 4px;
+  gap: var(--md-sys-space-50);
   padding: 7px 8px 6px;
 }
 
@@ -599,7 +599,7 @@ const lossToneClass = computed<PingTone>(() => {
 .node-ping-summary--compact .node-ping-summary__speed-pairs {
   min-height: 42px;
   align-content: space-between;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
 }
 
 .node-ping-summary--compact .node-ping-summary__speed-item {

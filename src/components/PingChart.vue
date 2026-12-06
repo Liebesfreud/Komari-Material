@@ -772,7 +772,7 @@ const blurClass = computed(() => {
 .ping-chart {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
 }
 
 .ping-chart__range-row .md-control-button.is-active {
@@ -784,7 +784,7 @@ const blurClass = computed(() => {
 .ping-chart__content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
 }
 
 .ping-chart__loading {
@@ -799,12 +799,12 @@ const blurClass = computed(() => {
 .ping-task-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
+  gap: var(--md-sys-space-150);
 }
 
 .ping-task-card {
   display: flex;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   align-items: center;
   padding: 12px;
   cursor: pointer;
@@ -819,7 +819,7 @@ const blurClass = computed(() => {
   width: 6px;
   height: 44px;
   flex-shrink: 0;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 .ping-task-card__body {
@@ -831,7 +831,7 @@ const blurClass = computed(() => {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 
   strong {
     overflow: hidden;
@@ -855,7 +855,7 @@ const blurClass = computed(() => {
 .ping-task-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   margin-top: 5px;
   color: var(--md-sys-color-on-surface-variant);
   font-family: var(--md-sys-typescale-body-small-font);
@@ -867,21 +867,21 @@ const blurClass = computed(() => {
 .ping-chart__toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   align-items: center;
   justify-content: space-between;
 }
 
 .ping-chart__actions {
   display: flex;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   align-items: center;
 }
 
 .ping-switch {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-label-large-font);
   font-size: var(--md-sys-typescale-label-large-size);
@@ -901,9 +901,9 @@ const blurClass = computed(() => {
   position: relative;
   width: 52px;
   height: 32px;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-surface-variant);
-  transition: background-color 160ms ease;
+  transition: background-color var(--md-sys-motion-duration-short3) var(--md-app-motion-easing-standard);
 }
 
 .ping-switch__thumb {
@@ -912,11 +912,12 @@ const blurClass = computed(() => {
   left: 8px;
   width: 16px;
   height: 16px;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-outline);
+  // 开关滑块是开关状态的唯一视觉载体，属功能性动效，不做弹簧化。
   transition:
-    transform 160ms ease,
-    background-color 160ms ease;
+    transform var(--md-sys-motion-duration-short3) var(--md-app-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short3) var(--md-app-motion-easing-standard);
 }
 
 .ping-switch input:checked + .ping-switch__track {

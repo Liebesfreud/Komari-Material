@@ -332,7 +332,7 @@ function diskPercent(node: NodeData) {
   min-width: 0;
   min-height: 108px;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   overflow: hidden;
   padding: 10px;
 }
@@ -343,7 +343,7 @@ function diskPercent(node: NodeData) {
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
 }
 
 .node-compact-card__identity,
@@ -373,7 +373,7 @@ function diskPercent(node: NodeData) {
   min-height: 24px;
   flex: 0 0 auto;
   align-items: center;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
   padding: 0 9px;
   color: var(--md-sys-color-on-error-container);
   background: var(--md-sys-color-error-container);
@@ -402,7 +402,7 @@ function diskPercent(node: NodeData) {
   min-width: 0;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--md-sys-space-25);
 }
 
 .node-compact-card__name {
@@ -446,14 +446,14 @@ function diskPercent(node: NodeData) {
   display: grid;
   min-width: 0;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .node-compact-card__metric {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
 }
 
 .node-compact-card__metric-head {
@@ -461,7 +461,7 @@ function diskPercent(node: NodeData) {
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
   font-family: var(--md-sys-typescale-label-small-font);
   font-size: var(--md-sys-typescale-label-small-size);
   line-height: var(--md-sys-typescale-label-small-line-height);
@@ -494,7 +494,7 @@ function diskPercent(node: NodeData) {
   flex: 1 1 auto;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 4px;
+  gap: var(--md-sys-space-50);
   overflow: hidden;
 }
 
@@ -510,7 +510,7 @@ function diskPercent(node: NodeData) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
   padding: 14px;
   color: var(--md-sys-color-on-surface-variant);
   background: var(--md-sys-color-surface-container-high);

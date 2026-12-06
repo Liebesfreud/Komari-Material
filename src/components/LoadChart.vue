@@ -979,7 +979,7 @@ onUnmounted(() => {
 .load-chart {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
 }
 
 .load-chart__grid {
@@ -1019,7 +1019,7 @@ onUnmounted(() => {
   min-height: 32px;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-title-medium-font);
   font-size: var(--md-sys-typescale-title-medium-size);

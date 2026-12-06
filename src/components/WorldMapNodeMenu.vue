@@ -107,7 +107,7 @@ function getStatusClass(node: NodeData): string {
   max-height: 260px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 72%, transparent);
-  border-radius: 16px;
+  border-radius: var(--md-sys-shape-corner-lg);
   padding: 6px;
   background: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-app-elevation-2);
@@ -119,7 +119,7 @@ function getStatusClass(node: NodeData): string {
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   border-radius: 10px;
   padding: 6px 8px;
   background: color-mix(in srgb, var(--md-sys-color-surface-container-highest) 82%, transparent);
@@ -186,12 +186,13 @@ function getStatusClass(node: NodeData): string {
   background: transparent;
   text-align: left;
   cursor: pointer;
-  transition: background-color 120ms ease;
+  transition: background-color var(--md-sys-motion-duration-short3) var(--md-app-motion-easing-standard);
 
   &:hover,
   &:focus-visible {
     background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
-    outline: none;
+    // 焦点环交给全局 :focus-visible 规则。原先这里的 outline: none 把键盘焦点
+    // 降到只剩 8% 背景差，对比度不足。
   }
 
   > span {

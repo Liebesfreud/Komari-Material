@@ -237,7 +237,7 @@ function handleNodeClick(node: NodeData): void {
   min-width: 0;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
   align-items: start;
-  gap: 16px;
+  gap: var(--md-sys-space-200);
 }
 
 .world-map-dialog__map-panel {
@@ -275,7 +275,7 @@ function handleNodeClick(node: NodeData): void {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   margin-inline: auto;
   border: 1px dashed var(--md-sys-color-outline-variant);
   border-radius: 24px;
@@ -305,7 +305,7 @@ function handleNodeClick(node: NodeData): void {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 6px;
+  gap: var(--md-sys-space-75);
   color: var(--md-sys-color-on-surface-variant);
   font-family: var(--md-sys-typescale-label-small-font);
   font-size: var(--md-sys-typescale-label-small-size);
@@ -346,7 +346,7 @@ function handleNodeClick(node: NodeData): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
   padding-bottom: 14px;
 
   > div {
@@ -374,7 +374,7 @@ function handleNodeClick(node: NodeData): void {
   flex: 0 0 auto;
   align-items: center;
   gap: 5px;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
   padding: 5px 8px;
   color: var(--md-sys-color-primary);
   background: color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
@@ -392,7 +392,7 @@ function handleNodeClick(node: NodeData): void {
 .world-map-dialog__summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   border-top: 1px solid var(--md-sys-color-outline-variant);
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
   padding: 12px 0;
@@ -424,13 +424,13 @@ function handleNodeClick(node: NodeData): void {
 .world-map-dialog__groups {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--md-sys-space-125);
   padding-top: 14px;
 }
 
 .world-map-dialog__continent {
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--md-sys-shape-corner-lg);
   background: var(--md-sys-color-surface-container-high);
 }
 
@@ -442,7 +442,7 @@ function handleNodeClick(node: NodeData): void {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   padding: 10px 12px 8px;
 
   strong {
@@ -552,11 +552,11 @@ function handleNodeClick(node: NodeData): void {
 
 @media (max-width: 520px) {
   .world-map-dialog__layout {
-    gap: 12px;
+    gap: var(--md-sys-space-150);
   }
 
   .world-map-dialog__sidebar {
-    border-radius: 20px;
+    border-radius: var(--md-sys-shape-corner-lg-increased);
     padding: 14px;
   }
 }

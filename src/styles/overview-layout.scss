@@ -4,7 +4,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   min-width: 0;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   padding: 12px;
   container: overview / inline-size;
 
@@ -26,7 +26,7 @@
   min-height: 210px;
   flex-direction: column;
   align-items: stretch;
-  gap: 20px;
+  gap: var(--md-sys-space-250);
   margin: 0;
   padding: 28px 24px 22px;
   border-radius: 18px;
@@ -35,16 +35,16 @@
     --overview-sparkline-height: 20px;
     --overview-speed-gap: 4px;
     min-height: 148px;
-    gap: 6px;
+    gap: var(--md-sys-space-75);
     padding: 10px 8px;
-    border-radius: 12px;
+    border-radius: var(--md-sys-shape-corner-md);
   }
 
   @media (min-width: 1024px) {
     --overview-sparkline-height: 32px;
     --overview-speed-gap: 8px;
     min-height: 152px;
-    gap: 8px;
+    gap: var(--md-sys-space-100);
     padding: 10px var(--md-app-card-padding);
   }
 }
@@ -52,7 +52,7 @@
 @mixin narrow-card {
   @media (min-width: 640px) and (max-width: 1023px) {
     min-height: 200px;
-    gap: 16px;
+    gap: var(--md-sys-space-200);
     padding: 20px 16px 18px;
   }
 }

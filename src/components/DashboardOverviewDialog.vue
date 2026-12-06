@@ -804,7 +804,7 @@ function openNode(uuid: string): void {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--md-sys-space-300);
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-body-medium-font);
   font-size: var(--md-sys-typescale-body-medium-size);
@@ -817,13 +817,13 @@ function openNode(uuid: string): void {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--md-sys-space-300);
 }
 
 .dashboard-dialog__data-notice {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   margin: 0;
   border-radius: var(--md-sys-shape-corner-medium);
   padding: 10px 12px;
@@ -844,7 +844,7 @@ function openNode(uuid: string): void {
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--md-sys-space-250);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-app-card-radius);
   padding: 20px;
@@ -875,7 +875,7 @@ function openNode(uuid: string): void {
   display: flex;
   min-width: 0;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   border-left: 1px solid var(--md-sys-color-outline-variant);
   padding-left: 16px;
 }
@@ -907,14 +907,14 @@ function openNode(uuid: string): void {
   display: flex;
   min-width: 0;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
 }
 
 .dashboard-dialog__metric-grid,
 .dashboard-dialog__stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
+  gap: var(--md-sys-space-150);
 }
 
 .dashboard-dialog__stat-grid {
@@ -926,7 +926,7 @@ function openNode(uuid: string): void {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-app-card-radius-small);
   padding: 18px;
@@ -962,7 +962,7 @@ function openNode(uuid: string): void {
 .dashboard-dialog__progress {
   height: 6px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-surface-container-highest);
 }
 
@@ -977,7 +977,7 @@ function openNode(uuid: string): void {
   display: inline-flex;
   min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   margin: 0;
   font-family: var(--md-sys-typescale-label-medium-font);
   font-size: var(--md-sys-typescale-label-medium-size);
@@ -1024,7 +1024,7 @@ function openNode(uuid: string): void {
   min-width: 0;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
 }
 
 .dashboard-dialog__section-heading strong {
@@ -1052,7 +1052,7 @@ function openNode(uuid: string): void {
   min-height: 56px;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--md-sys-space-250);
   border: 0;
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
   padding: 12px 4px;
@@ -1070,7 +1070,7 @@ function openNode(uuid: string): void {
   display: inline-flex;
   min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: var(--md-sys-space-100);
   overflow: hidden;
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-body-medium-font);
@@ -1130,7 +1130,7 @@ function openNode(uuid: string): void {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--md-sys-space-150);
 }
 
 .dashboard-dialog__empty {
@@ -1161,7 +1161,7 @@ function openNode(uuid: string): void {
 
   .dashboard-dialog__metric-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: var(--md-sys-space-100);
   }
 
   .dashboard-dialog__metric-card,
@@ -1185,12 +1185,6 @@ function openNode(uuid: string): void {
 
   .dashboard-dialog__list-meta {
     max-width: 52%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dashboard-dialog__list-button {
-    transition: none;
   }
 }
 </style>

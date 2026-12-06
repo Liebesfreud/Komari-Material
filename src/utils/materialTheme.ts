@@ -399,6 +399,28 @@ export function buildMaterialThemeTokens(
     // Expressive 新增的两档，M3 经典命名里没有对应项。
     '--md-sys-shape-corner-xl-increased': '32px',
     '--md-sys-shape-corner-xxl': '48px',
+    // Expressive 的空间标尺，M3 原版没有这套 token。
+    // 注意低段是 2px 步进（25/75/125/175），200 以上才是 4px 步进，
+    // 这不是写错：上游 space 分片就是这么定义的。
+    '--md-sys-space-unit': '8px',
+    '--md-sys-space-0': 'calc(var(--md-sys-space-unit) * 0)',
+    '--md-sys-space-25': 'calc(var(--md-sys-space-unit) * 0.25)',
+    '--md-sys-space-50': 'calc(var(--md-sys-space-unit) * 0.5)',
+    '--md-sys-space-75': 'calc(var(--md-sys-space-unit) * 0.75)',
+    '--md-sys-space-100': 'var(--md-sys-space-unit)',
+    '--md-sys-space-125': 'calc(var(--md-sys-space-unit) * 1.25)',
+    '--md-sys-space-150': 'calc(var(--md-sys-space-unit) * 1.5)',
+    '--md-sys-space-175': 'calc(var(--md-sys-space-unit) * 1.75)',
+    '--md-sys-space-200': 'calc(var(--md-sys-space-unit) * 2)',
+    '--md-sys-space-250': 'calc(var(--md-sys-space-unit) * 2.5)',
+    '--md-sys-space-300': 'calc(var(--md-sys-space-unit) * 3)',
+    '--md-sys-space-400': 'calc(var(--md-sys-space-unit) * 4)',
+    '--md-sys-space-450': 'calc(var(--md-sys-space-unit) * 4.5)',
+    '--md-sys-space-500': 'calc(var(--md-sys-space-unit) * 5)',
+    '--md-sys-space-600': 'calc(var(--md-sys-space-unit) * 6)',
+    '--md-sys-space-700': 'calc(var(--md-sys-space-unit) * 7)',
+    '--md-sys-space-800': 'calc(var(--md-sys-space-unit) * 8)',
+    '--md-sys-space-900': 'calc(var(--md-sys-space-unit) * 9)',
     '--md-app-elevation-1': `0 1px 2px color-mix(in srgb, ${colors.shadow} 30%, transparent), 0 1px 3px 1px color-mix(in srgb, ${colors.shadow} 15%, transparent)`,
     '--md-app-elevation-2': `0 1px 2px color-mix(in srgb, ${colors.shadow} 30%, transparent), 0 2px 6px 2px color-mix(in srgb, ${colors.shadow} 15%, transparent)`,
     '--md-app-elevation-3': `0 4px 8px 3px color-mix(in srgb, ${colors.shadow} 15%, transparent), 0 1px 3px color-mix(in srgb, ${colors.shadow} 30%, transparent)`,
