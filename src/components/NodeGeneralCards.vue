@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { NodeData } from '@/stores/nodes'
 import { useIntervalFn } from '@vueuse/core'
-import { computed, defineAsyncComponent, h, onActivated, onDeactivated, onMounted, onUnmounted } from 'vue'
+import { computed, h, onActivated, onDeactivated, onMounted, onUnmounted } from 'vue'
+// 弹窗正文静态引入：改成 defineAsyncComponent 后首次点击要等 chunk，
+// 弹窗标题先出来、正文随后才蹦出来。图表本身仍是按需加载的。
+import DashboardOverviewDialog from '@/components/DashboardOverviewDialog.vue'
 import RateSparkline from '@/components/RateSparkline.vue'
 import { useAppStore } from '@/stores/app'
 import { useDashboardStore } from '@/stores/dashboard'
@@ -10,7 +13,6 @@ import { formatBytesPerSecondSplit, formatBytesSplit } from '@/utils/helper'
 import { getDaysUntilExpired } from '@/utils/tagHelper'
 
 const EXPIRING_SOON_DAYS = 7
-const DashboardOverviewDialog = defineAsyncComponent(() => import('@/components/DashboardOverviewDialog.vue'))
 // 沿用 Komari 1.4.1 的黄色预警边界，统计需要关注的波动节点。
 const NETWORK_VOLATILITY_THRESHOLD = 0.3
 

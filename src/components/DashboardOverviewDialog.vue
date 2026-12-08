@@ -2,9 +2,9 @@
 import type { DashboardTrendPoint } from '@/components/DashboardTrendChart.vue'
 import type { NodeData } from '@/stores/nodes'
 import { useNow } from '@vueuse/core'
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useRouter } from 'vue-router'
-import DashboardTrendChart from '@/components/DashboardTrendChart.vue'
+import DashboardTrendChartSkeleton from '@/components/DashboardTrendChartSkeleton.vue'
 import { useAppStore } from '@/stores/app'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useNodesStore } from '@/stores/nodes'
@@ -22,6 +22,14 @@ type Tone = 'positive' | 'warning' | 'negative' | 'empty'
 const props = defineProps<{
   section: DashboardSection
 }>()
+
+// 趋势图把 echarts 整包（500KB 以上）拖进来。正文不能等它：弹窗打开时图表区
+// 先显示同高骨架，模块到货后原地替换，卡片高度不变。
+const DashboardTrendChart = defineAsyncComponent({
+  loader: () => import('@/components/DashboardTrendChart.vue'),
+  loadingComponent: DashboardTrendChartSkeleton,
+  delay: 0,
+})
 
 // Komari 1.4.1：0.3 起进入关注区间，1.0 以上为高波动区间。
 const NETWORK_VOLATILITY_ATTENTION_THRESHOLD = 0.3
@@ -160,12 +168,14 @@ const averageLoss = computed<number | null>(() => {
 })
 
 const networkTaskCount = computed(() => new Set(networkStats.value.map(stat => stat.task_id)).size)
-const networkStatsLoading = computed(() => dashboardStore.loading && !dashboardStore.hasData)
+
+// 首次进入时 store 里还没有任何看板数据：这段窗口内整块正文按加载态处理。
+const dashboardPending = computed(() => dashboardStore.loading && !dashboardStore.hasData)
 
 // 首次加载时在线数、区域数、波动数都还是 0。直接渲染等于先告诉用户
 // 「一个节点都没有」，紧接着又变成真实值。加载期统一显示破折号，
 // 与下方骨架行同步。
-const metricsLoading = computed(() => nodeDataLoading.value || networkStatsLoading.value)
+const metricsLoading = computed(() => nodeDataLoading.value || dashboardPending.value)
 
 function displayWhileLoading(value: number | string): number | string {
   return metricsLoading.value ? '—' : value
@@ -471,10 +481,14 @@ function openNode(uuid: string): void {
     <div v-else-if="props.section === 'online'" class="dashboard-dialog__section">
       <div class="dashboard-dialog__summary-line">
         <div>
-          <strong class="dashboard-dialog__hero-value md-number">{{ formatRate(onlineRate) }}</strong>
+          <strong class="dashboard-dialog__hero-value md-number">{{ displayWhileLoading(formatRate(onlineRate)) }}</strong>
           <span>在线率</span>
         </div>
-        <span class="dashboard-dialog__status" :class="`dashboard-tone--${healthStatus.tone}`" role="status">
+        <span v-if="metricsLoading" class="dashboard-dialog__status" role="status">
+          <span class="sr-only">正在读取节点状态</span>
+          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--status" />
+        </span>
+        <span v-else class="dashboard-dialog__status" :class="`dashboard-tone--${healthStatus.tone}`" role="status">
           <span class="dashboard-dialog__status-dot" aria-hidden="true" />
           {{ healthStatus.label }}
         </span>
@@ -499,20 +513,23 @@ function openNode(uuid: string): void {
         <div>
           <dt>离线节点</dt>
           <dd :class="offlineNodes.length > 0 ? 'dashboard-tone--negative' : 'dashboard-tone--positive'" class="md-number">
-            {{ offlineNodes.length }}
+            {{ displayWhileLoading(offlineNodes.length) }}
           </dd>
         </div>
         <div>
           <dt>节点总数</dt>
           <dd class="md-number">
-            {{ totalNodeCount }}
+            {{ displayWhileLoading(totalNodeCount) }}
           </dd>
         </div>
       </dl>
 
       <div class="dashboard-dialog__section-heading">
         <strong>{{ offlineNodes.length > 0 ? '离线节点' : '节点状态' }}</strong>
-        <span>{{ offlineNodes.length > 0 ? `${offlineNodes.length} 个需要检查` : '当前全部在线' }}</span>
+        <span v-if="metricsLoading" class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--inline">
+          <span class="sr-only">正在读取节点状态</span>
+        </span>
+        <span v-else>{{ offlineNodes.length > 0 ? `${offlineNodes.length} 个需要检查` : '当前全部在线' }}</span>
       </div>
       <div v-if="offlineNodes.length > 0" class="dashboard-dialog__list">
         <button
@@ -557,7 +574,11 @@ function openNode(uuid: string): void {
           </strong>
         </div>
       </div>
-      <p class="dashboard-dialog__status" :class="`dashboard-tone--${networkStatus.tone}`" role="status">
+      <p v-if="metricsLoading" class="dashboard-dialog__status" role="status">
+        <span class="sr-only">正在读取网络状态</span>
+        <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--status" />
+      </p>
+      <p v-else class="dashboard-dialog__status" :class="`dashboard-tone--${networkStatus.tone}`" role="status">
         <span class="dashboard-dialog__status-dot" aria-hidden="true" />
         {{ networkStatus.label }}
       </p>
@@ -593,12 +614,12 @@ function openNode(uuid: string): void {
           </dd>
         </div>
       </dl>
-      <div v-if="networkVolatilityEntries.length > 0" class="dashboard-dialog__subsection">
+      <div v-if="networkVolatilityEntries.length > 0 || dashboardPending" class="dashboard-dialog__subsection">
         <div class="dashboard-dialog__section-heading">
           <strong>近 24 小时波动排行</strong>
           <span>按 P99/P50</span>
         </div>
-        <div class="dashboard-dialog__list">
+        <div v-if="networkVolatilityEntries.length > 0" class="dashboard-dialog__list">
           <button
             v-for="entry in networkVolatilityEntries.slice(0, 8)"
             :key="`${entry.uuid}-${entry.taskName}`"
@@ -627,12 +648,12 @@ function openNode(uuid: string): void {
             还有 {{ networkVolatilityEntries.length - 8 }} 条探测记录
           </p>
         </div>
-      </div>
-      <div v-else-if="networkStatsLoading" class="dashboard-dialog__list" role="status">
-        <span class="sr-only">正在读取网络探测…</span>
-        <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
-          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
-          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+        <div v-else class="dashboard-dialog__list" role="status">
+          <span class="sr-only">正在读取网络探测…</span>
+          <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
+            <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
+            <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+          </div>
         </div>
       </div>
       <p v-else-if="networkStats.length === 0" class="dashboard-dialog__empty">
@@ -655,11 +676,11 @@ function openNode(uuid: string): void {
         </div>
         <div class="dashboard-dialog__metric-card">
           <span>趋势峰值</span>
-          <strong class="dashboard-dialog__value md-number">{{ formatBytesPerSecond(speedPeak) }}</strong>
+          <strong class="dashboard-dialog__value md-number">{{ displayWhileLoading(formatBytesPerSecond(speedPeak)) }}</strong>
         </div>
         <div class="dashboard-dialog__metric-card">
           <span>趋势均值</span>
-          <strong class="dashboard-dialog__value md-number">{{ formatBytesPerSecond(speedAverage) }}</strong>
+          <strong class="dashboard-dialog__value md-number">{{ displayWhileLoading(formatBytesPerSecond(speedAverage)) }}</strong>
         </div>
       </div>
 
@@ -668,7 +689,9 @@ function openNode(uuid: string): void {
           <strong>{{ speedTrendWindowLabel }}速率趋势</strong>
           <span>所有在线节点聚合</span>
         </div>
+        <DashboardTrendChartSkeleton v-if="metricsLoading" />
         <DashboardTrendChart
+          v-else
           :points="speedTrendPoints"
           value-kind="rate"
           :chart-label="`${speedTrendWindowLabel}网络速率趋势图，包含上行与下行`"
@@ -676,12 +699,12 @@ function openNode(uuid: string): void {
         />
       </div>
 
-      <div v-if="currentSpeedNodes.length > 0" class="dashboard-dialog__subsection">
+      <div v-if="currentSpeedNodes.length > 0 || nodeDataLoading" class="dashboard-dialog__subsection">
         <div class="dashboard-dialog__section-heading">
           <strong>实时速率较高节点</strong>
           <span>按上下行合计</span>
         </div>
-        <div class="dashboard-dialog__list">
+        <div v-if="currentSpeedNodes.length > 0" class="dashboard-dialog__list">
           <button
             v-for="node in currentSpeedNodes"
             :key="node.uuid"
@@ -695,12 +718,12 @@ function openNode(uuid: string): void {
             </span>
           </button>
         </div>
-      </div>
-      <div v-else-if="nodeDataLoading" class="dashboard-dialog__list" role="status">
-        <span class="sr-only">正在读取网络速率…</span>
-        <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
-          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
-          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+        <div v-else class="dashboard-dialog__list" role="status">
+          <span class="sr-only">正在读取网络速率…</span>
+          <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
+            <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
+            <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+          </div>
         </div>
       </div>
       <p v-else class="dashboard-dialog__empty">
@@ -712,22 +735,26 @@ function openNode(uuid: string): void {
       <div class="dashboard-dialog__metric-grid">
         <div class="dashboard-dialog__metric-card">
           <span>近 24 小时下行</span>
-          <strong class="dashboard-dialog__value dashboard-tone--secondary md-number">{{ formatBytes(dashboardStore.trafficLast24Hours.down) }}</strong>
+          <strong class="dashboard-dialog__value dashboard-tone--secondary md-number">{{ displayWhileLoading(formatBytes(dashboardStore.trafficLast24Hours.down)) }}</strong>
         </div>
         <div class="dashboard-dialog__metric-card">
           <span>近 24 小时上行</span>
-          <strong class="dashboard-dialog__value dashboard-tone--primary md-number">{{ formatBytes(dashboardStore.trafficLast24Hours.up) }}</strong>
+          <strong class="dashboard-dialog__value dashboard-tone--primary md-number">{{ displayWhileLoading(formatBytes(dashboardStore.trafficLast24Hours.up)) }}</strong>
         </div>
         <div class="dashboard-dialog__metric-card">
           <span>累计下行</span>
-          <strong class="dashboard-dialog__value md-number">{{ formatBytes(totalTraffic.down) }}</strong>
+          <strong class="dashboard-dialog__value md-number">{{ displayWhileLoading(formatBytes(totalTraffic.down)) }}</strong>
         </div>
         <div class="dashboard-dialog__metric-card">
           <span>累计上行</span>
-          <strong class="dashboard-dialog__value md-number">{{ formatBytes(totalTraffic.up) }}</strong>
+          <strong class="dashboard-dialog__value md-number">{{ displayWhileLoading(formatBytes(totalTraffic.up)) }}</strong>
         </div>
       </div>
-      <p class="dashboard-dialog__status" :class="`dashboard-tone--${trafficStatus.tone}`" role="status">
+      <p v-if="metricsLoading" class="dashboard-dialog__status" role="status">
+        <span class="sr-only">正在读取流量状态</span>
+        <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--status" />
+      </p>
+      <p v-else class="dashboard-dialog__status" :class="`dashboard-tone--${trafficStatus.tone}`" role="status">
         <span class="dashboard-dialog__status-dot" aria-hidden="true" />
         {{ trafficStatus.label }}
       </p>
@@ -736,19 +763,21 @@ function openNode(uuid: string): void {
           <strong>近 24 小时流量走势</strong>
           <span>分时上下行用量</span>
         </div>
+        <DashboardTrendChartSkeleton v-if="metricsLoading" />
         <DashboardTrendChart
+          v-else
           :points="trafficTrendPoints"
           value-kind="traffic"
           chart-label="近 24 小时流量趋势图，包含上行与下行"
           empty-text="暂无可绘制的近 24 小时流量数据"
         />
       </div>
-      <div v-if="trafficNodeTotals.length > 0" class="dashboard-dialog__subsection">
+      <div v-if="trafficNodeTotals.length > 0 || nodeDataLoading" class="dashboard-dialog__subsection">
         <div class="dashboard-dialog__section-heading">
           <strong>流量较高节点</strong>
           <span>累计合计</span>
         </div>
-        <div class="dashboard-dialog__list">
+        <div v-if="trafficNodeTotals.length > 0" class="dashboard-dialog__list">
           <button
             v-for="node in trafficNodeTotals"
             :key="node.uuid"
@@ -760,12 +789,12 @@ function openNode(uuid: string): void {
             <span class="dashboard-dialog__list-meta">{{ formatBytes(node.total) }}</span>
           </button>
         </div>
-      </div>
-      <div v-else-if="nodeDataLoading" class="dashboard-dialog__list" role="status">
-        <span class="sr-only">正在读取流量数据…</span>
-        <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
-          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
-          <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+        <div v-else class="dashboard-dialog__list" role="status">
+          <span class="sr-only">正在读取流量数据…</span>
+          <div v-for="index in 4" :key="index" class="dashboard-dialog__skeleton-row">
+            <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--name" />
+            <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--meta" />
+          </div>
         </div>
       </div>
       <p v-else class="dashboard-dialog__empty">
@@ -784,13 +813,17 @@ function openNode(uuid: string): void {
           <strong class="dashboard-dialog__value md-number">{{ displayWhileLoading(expiringWithin30Days.length) }}</strong>
         </div>
       </div>
-      <p class="dashboard-dialog__status" :class="`dashboard-tone--${renewalStatus.tone}`" role="status">
+      <p v-if="metricsLoading" class="dashboard-dialog__status" role="status">
+        <span class="sr-only">正在读取续费状态</span>
+        <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--status" />
+      </p>
+      <p v-else class="dashboard-dialog__status" :class="`dashboard-tone--${renewalStatus.tone}`" role="status">
         <span class="dashboard-dialog__status-dot" aria-hidden="true" />
         {{ renewalStatus.label }}
       </p>
       <div class="dashboard-dialog__section-heading">
         <strong>{{ expiredEntries.length > 0 ? '到期节点' : '近期到期节点' }}</strong>
-        <span>{{ renewalEntries.length }} 个有到期信息</span>
+        <span>{{ displayWhileLoading(renewalEntries.length) }} 个有到期信息</span>
       </div>
       <div v-if="renewalDetails.length > 0" class="dashboard-dialog__list">
         <button
@@ -821,7 +854,11 @@ function openNode(uuid: string): void {
       </p>
     </div>
 
-    <p v-if="lastUpdatedText" class="dashboard-dialog__updated">
+    <p v-if="metricsLoading" class="dashboard-dialog__updated" role="status">
+      <span class="sr-only">正在读取看板更新时间</span>
+      <span class="dashboard-dialog__skeleton-bar dashboard-dialog__skeleton-bar--footer" />
+    </p>
+    <p v-else-if="lastUpdatedText" class="dashboard-dialog__updated">
       看板数据更新于 {{ lastUpdatedText }}
     </p>
   </section>
@@ -1012,6 +1049,8 @@ function openNode(uuid: string): void {
   align-items: center;
   gap: var(--md-sys-space-100);
   margin: 0;
+  // 骨架态只有一条 12px 的横条，这里兜住文字行高，加载完成时状态行高度不变。
+  min-height: var(--md-sys-typescale-label-medium-line-height);
   font-family: var(--md-sys-typescale-label-medium-font);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
@@ -1179,6 +1218,7 @@ function openNode(uuid: string): void {
 
 .dashboard-dialog__skeleton-bar {
   position: relative;
+  display: inline-block;
   height: 14px;
   overflow: hidden;
   border-radius: var(--md-sys-shape-corner-sm);
@@ -1209,6 +1249,23 @@ function openNode(uuid: string): void {
 
 .dashboard-dialog__skeleton-bar--meta {
   width: 22%;
+  height: 12px;
+}
+
+// 骨架条只有 12px，靠 min-height 兜住文字行高，数据到达时这两处都不会推动正文。
+.dashboard-dialog__skeleton-bar--status {
+  width: 128px;
+  height: 12px;
+}
+
+.dashboard-dialog__skeleton-bar--inline {
+  width: 76px;
+  height: 12px;
+  align-self: center;
+}
+
+.dashboard-dialog__skeleton-bar--footer {
+  width: 152px;
   height: 12px;
 }
 
@@ -1243,6 +1300,11 @@ function openNode(uuid: string): void {
 .dashboard-dialog__footnote,
 .dashboard-dialog__updated {
   margin: 0;
+}
+
+// 骨架态只有一条 12px 的横条，兜住文字行高，加载完成时底部这行不新增高度。
+.dashboard-dialog__updated {
+  min-height: var(--md-sys-typescale-body-small-line-height);
 }
 
 @media (max-width: 599.98px) {

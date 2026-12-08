@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { NodeData } from '@/stores/nodes'
 import { useIntervalFn, useNow } from '@vueuse/core'
-import { computed, defineAsyncComponent, h, onActivated, onDeactivated, onMounted, onUnmounted } from 'vue'
+import { computed, h, onActivated, onDeactivated, onMounted, onUnmounted } from 'vue'
+// 弹窗正文静态引入：改成 defineAsyncComponent 后首次点击要等 chunk，
+// 弹窗标题先出来、正文随后才蹦出来。图表本身仍是按需加载的。
+import DashboardOverviewDialog from '@/components/DashboardOverviewDialog.vue'
 import { useAppStore } from '@/stores/app'
 import { useDashboardStore } from '@/stores/dashboard'
 import { useNodesStore } from '@/stores/nodes'
@@ -10,7 +13,6 @@ import { getRegionDisplayName } from '@/utils/regionHelper'
 import { getDaysUntilExpired } from '@/utils/tagHelper'
 
 type DashboardSection = 'time' | 'online' | 'network' | 'traffic' | 'renewal'
-const DashboardOverviewDialog = defineAsyncComponent(() => import('@/components/DashboardOverviewDialog.vue'))
 
 interface RegionSummary {
   key: string
